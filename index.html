@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Imitation Game — A.M. Turing, 1950</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323:wght@400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#030a03;--surface:#050d05;--surface2:#081008;
+  --green:#33ff33;--green-dim:#1a8a1a;--green-faint:#0a2a0a;
+  --amber:#ffaa00;--red:#ff4444;--white:#ccddcc;
+  --border:#1a3a1a;
+}
+html{height:100%}
+body{
+  height:100%;font-family:'Share Tech Mono',monospace;
+  background:var(--bg);color:var(--green);
+  overflow:hidden;display:flex;flex-direction:column;
+}
+body::before{
+  content:'';position:fixed;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.12) 2px,rgba(0,0,0,.12) 4px);
+  pointer-events:none;z-index:999;
+}
+body::after{
+  content:'';position:fixed;inset:0;
+  background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%);
+  pointer-events:none;z-index:998;
+}
+
+/* ── LAYOUT ── */
+#app{
+  height:100vh;display:flex;flex-direction:column;
+  max-width:1060px;width:100%;margin:0 auto;padding:14px 16px;
+  position:relative;z-index:1;
+}
+#header{
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid var(--green-dim);padding-bottom:8px;margin-bottom:12px;
+  flex-shrink:0;gap:10px;
+}
+.hdr-left{}
+.hdr-title{font-family:'VT323',monospace;font-size:22px;letter-spacing:2px}
+.hdr-sub{font-size:9px;color:var(--green-dim);letter-spacing:1.5px;margin-top:1px}
+.hdr-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.score-txt{font-size:10px;color:var(--green-dim);letter-spacing:1px}
+#pip-row{display:flex;gap:5px}
+.pip{width:10px;height:10px;border:1px solid var(--green-dim);background:transparent;transition:all .3s;flex-shrink:0}
+.pip.active{background:var(--green);border-color:var(--green);box-shadow:0 0 6px var(--green)}
+.pip.correct{background:var(--green-dim);border-color:var(--green-dim)}
+.pip.wrong{background:var(--red);border-color:var(--red)}
+
+#content{flex:1;overflow:hidden;display:flex;flex-direction:column}
+
+/* ── SCREENS ── */
+.screen{display:none;flex-direction:column;height:100%;animation:fadeIn .35s ease}
+.screen.active{display:flex}
+@keyframes fadeIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── INTRO ── */
+#screen-intro{gap:12px;overflow-y:auto}
+.intro-card{
+  border:1px solid var(--green-dim);padding:22px;
+  background:var(--surface);line-height:1.85;
+}
+.intro-stamp{font-size:9px;letter-spacing:3px;color:var(--green-dim);margin-bottom:14px}
+.intro-h{font-family:'VT323',monospace;font-size:clamp(30px,5vw,50px);color:var(--green);line-height:1;margin-bottom:10px}
+.intro-card p{font-size:12px;color:var(--white);margin-bottom:9px}
+.intro-card p:last-child{margin:0}
+.intro-card em{color:var(--green);font-style:normal}
+.intro-card .quote{color:var(--green-dim);font-size:11px;border-left:2px solid var(--green-dim);padding-left:10px;margin:14px 0}
+.blink{animation:blink 1.1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ── ERA STRIP ── */
+.era-strip{
+  display:flex;align-items:center;gap:14px;
+  border:1px solid var(--green-dim);padding:8px 14px;
+  background:var(--surface);flex-shrink:0;
+}
+.era-year{font-family:'VT323',monospace;font-size:38px;color:var(--amber);line-height:1;min-width:60px}
+.era-text{flex:1;min-width:0}
+.era-name{font-size:10px;letter-spacing:2px;color:var(--amber)}
+.era-ctx{font-size:10px;color:var(--green-dim);margin-top:2px;line-height:1.45}
+.era-right{text-align:right;flex-shrink:0}
+.era-exch{font-size:10px;color:var(--green-dim);letter-spacing:1px}
+.era-exch span{color:var(--green)}
+
+/* ── INTERROGATION SCREEN ── */
+#screen-interrogate{gap:10px}
+.int-body{flex:1;overflow:hidden;display:flex;flex-direction:column;gap:10px;min-height:0}
+
+/* Transcript */
+.transcript{
+  flex:1;overflow-y:auto;border:1px solid var(--border);
+  background:var(--surface);padding:12px;display:flex;flex-direction:column;gap:14px;
+  min-height:0;
+}
+.transcript::-webkit-scrollbar{width:2px}
+.transcript::-webkit-scrollbar-thumb{background:var(--green-dim)}
+.exch-block{}
+.exch-header{
+  font-size:9px;letter-spacing:2px;color:var(--green-dim);
+  border-bottom:1px solid var(--green-faint);padding-bottom:4px;margin-bottom:10px;
+  display:flex;justify-content:space-between;
+}
+.exch-q{font-size:11px;color:var(--amber);margin-bottom:10px;line-height:1.5}
+.exch-q::before{content:'Q: ';color:var(--green-dim)}
+.responses{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.resp-panel{border:1px solid var(--border);padding:10px}
+.resp-id{font-size:9px;letter-spacing:2px;color:var(--green-dim);margin-bottom:6px}
+.resp-text{font-size:11px;color:var(--white);line-height:1.75}
+.resp-text.loading{color:var(--green-faint)}
+.resp-text.loading .blink{color:var(--green-dim)}
+
+/* Bottom panel */
+.bottom-panel{flex-shrink:0;border:1px solid var(--border);background:var(--surface);padding:12px;display:flex;flex-direction:column;gap:10px}
+.panel-label{font-size:9px;letter-spacing:2.5px;color:var(--green-dim);margin-bottom:2px}
+
+/* Question picker mode */
+.qpick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:5px}
+.qpick-btn{
+  background:none;border:1px solid var(--green-faint);color:var(--white);
+  padding:8px 10px;font-family:'Share Tech Mono',monospace;font-size:10px;
+  text-align:left;cursor:pointer;transition:all .15s;line-height:1.5;
+}
+.qpick-btn:hover:not(:disabled){border-color:var(--green);color:var(--green);background:rgba(51,255,51,.04)}
+.qpick-btn:disabled{opacity:.35;cursor:not-allowed}
+.qpick-btn.used{opacity:.2;cursor:not-allowed;text-decoration:line-through}
+.qpick-btn::before{content:'› ';color:var(--green-dim)}
+.qpick-btn:hover:not(:disabled)::before,.qpick-btn:not(.used):not(:disabled)::before{color:var(--green-dim)}
+
+.panel-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.min-warn{font-size:9px;color:var(--green-dim);letter-spacing:.5px}
+
+/* Decide mode */
+.reasoning-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:5px;margin-bottom:8px}
+.r-btn{
+  background:none;border:1px solid var(--green-faint);color:var(--green-dim);
+  padding:7px 9px;font-family:'Share Tech Mono',monospace;font-size:10px;
+  text-align:left;cursor:pointer;transition:all .15s;line-height:1.5;
+}
+.r-btn:hover,.r-btn.selected{border-color:var(--amber);color:var(--amber);background:rgba(255,170,0,.04)}
+.guess-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.guess-lbl{font-size:9px;color:var(--green-dim);letter-spacing:2px}
+.guess-btn{
+  background:none;border:1px solid var(--green-dim);color:var(--green);
+  padding:9px 22px;font-family:'VT323',monospace;font-size:20px;
+  letter-spacing:1px;cursor:pointer;transition:all .15s;
+}
+.guess-btn:hover:not(:disabled){border-color:var(--green);background:rgba(51,255,51,.07);box-shadow:0 0 8px rgba(51,255,51,.12)}
+.guess-btn:disabled{opacity:.3;cursor:not-allowed}
+.back-link{
+  background:none;border:none;color:var(--green-dim);font-family:'Share Tech Mono',monospace;
+  font-size:10px;cursor:pointer;text-decoration:underline;
+}
+.back-link:hover{color:var(--green)}
+
+/* ── REVEAL ── */
+#screen-reveal{gap:10px;overflow-y:auto}
+.reveal-card{border:1px solid var(--border);padding:18px;background:var(--surface);display:flex;flex-direction:column;gap:12px}
+.rv-result{font-family:'VT323',monospace;font-size:34px}
+.rv-result.correct{color:var(--green)}
+.rv-result.wrong{color:var(--red)}
+.rv-detail{font-size:11px;color:var(--white);line-height:1.8}
+.rv-objection{border-left:2px solid var(--amber);padding-left:12px}
+.rv-obj-tag{font-size:9px;letter-spacing:2px;color:var(--amber);margin-bottom:4px}
+.rv-obj-body{font-size:11px;color:var(--white);line-height:1.7}
+.rv-exchanges{font-size:10px;color:var(--green-dim);margin-top:4px}
+
+/* ── FINAL ── */
+#screen-final{gap:10px;overflow-y:auto}
+.final-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fc{border:1px solid var(--border);padding:14px;background:var(--surface)}
+.fc-label{font-size:9px;letter-spacing:2px;color:var(--green-dim);margin-bottom:5px}
+.fc-val{font-family:'VT323',monospace;font-size:26px;color:var(--green)}
+.fc-sub{font-size:10px;color:var(--green-dim);margin-top:5px;line-height:1.5}
+.fc-bar{height:2px;background:var(--green-faint);margin-top:7px}
+.fc-fill{height:100%;background:var(--green);transition:width 1.2s ease}
+.theory-card{
+  border:1px solid var(--amber);padding:16px;background:var(--surface);
+  grid-column:1/-1;
+}
+.th-label{font-size:9px;letter-spacing:2px;color:var(--amber);margin-bottom:6px}
+.th-name{font-family:'VT323',monospace;font-size:32px;color:var(--amber);margin-bottom:8px}
+.th-desc{font-size:11px;color:var(--white);line-height:1.8}
+.history-card{
+  border:1px solid var(--border);padding:14px;background:var(--surface);
+  grid-column:1/-1;font-size:10px;color:var(--green-dim);line-height:1.85;
+}
+.history-card .hl{color:var(--green)}
+.history-card .title-row{font-size:9px;letter-spacing:2px;color:var(--green);margin-bottom:10px}
+
+/* ── UNIVERSAL ── */
+.btn-primary{
+  background:none;border:1px solid var(--green);color:var(--green);
+  padding:10px 22px;font-family:'VT323',monospace;font-size:20px;
+  letter-spacing:1.5px;cursor:pointer;transition:all .15s;align-self:flex-start;flex-shrink:0;
+}
+.btn-primary:hover{background:rgba(51,255,51,.08);box-shadow:0 0 10px rgba(51,255,51,.15)}
+.divider{height:1px;background:var(--border);flex-shrink:0}
+.error-line{color:var(--red);font-size:10px;padding:6px;border:1px solid var(--red)}
+
+@media(max-width:580px){
+  .responses,.final-grid,.reasoning-grid,.qpick-grid{grid-template-columns:1fr}
+  .theory-card,.history-card,.fc:last-child{grid-column:1}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- HEADER -->
+  <div id="header">
+    <div class="hdr-left">
+      <div class="hdr-title">THE IMITATION GAME</div>
+      <div class="hdr-sub">INTERROGATION TERMINAL · A.M. TURING, 1950</div>
+    </div>
+    <div class="hdr-right">
+      <div class="score-txt" id="score-txt">SCORE: 0 / 0</div>
+      <div id="pip-row"></div>
+    </div>
+  </div>
+
+  <div id="content">
+
+    <!-- ══ INTRO ══ -->
+    <div class="screen active" id="screen-intro">
+      <div class="intro-card">
+        <div class="intro-stamp">CLASSIFIED · NATIONAL PHYSICAL LABORATORY · 1950</div>
+        <div class="intro-h">THE IMITATION GAME</div>
+        <p>I propose to consider the question: <em>Can machines think?</em></p>
+        <p>The new form of the problem can be described in terms of a game. Two players are in separate rooms. One is human. One is a machine. You are the interrogator. You may put as many questions as you like. At the end, you must decide which is which.</p>
+        <p>You will play five rounds, each set at a different moment in the history of thinking machines — from the first stored-program computers to the present day. Each round is an extended interrogation. Ask several questions. Build up a picture. When you are ready, make your identification.</p>
+        <p>Before you guess, you will be asked to name the reason behind your judgment. Your reasoning across all five rounds will be examined. At the end, the court will identify the theory of mind you have been applying without realising it.</p>
+        <p class="quote">"I believe that in about fifty years' time it will be possible to programme computers so well that an average interrogator will not have more than 70 per cent chance of making the right identification after five minutes of questioning." — A.M. Turing, 1950</p>
+        <p>Turing was off by about seventy years. <span class="blink">█</span></p>
+      </div>
+      <button class="btn-primary" onclick="startGame()" style="margin-top:6px">BEGIN INTERROGATION</button>
+    </div>
+
+    <!-- ══ INTERROGATION ══ -->
+    <div class="screen" id="screen-interrogate">
+      <div class="era-strip" id="era-strip">
+        <div class="era-year" id="es-year"></div>
+        <div class="era-text">
+          <div class="era-name" id="es-name"></div>
+          <div class="era-ctx" id="es-ctx"></div>
+        </div>
+        <div class="era-right">
+          <div class="era-exch">ROUND <span id="es-round"></span> OF 5</div>
+          <div class="era-exch" style="margin-top:3px">EXCHANGES: <span id="es-count">0</span> / <span id="es-max">4</span></div>
+        </div>
+      </div>
+
+      <div class="int-body">
+        <div class="transcript" id="transcript"></div>
+
+        <!-- Bottom panel switches between question-pick and decide modes -->
+        <div class="bottom-panel" id="bottom-panel">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ REVEAL ══ -->
+    <div class="screen" id="screen-reveal">
+      <div class="reveal-card" id="reveal-card"></div>
+      <button class="btn-primary" id="next-btn" onclick="nextRound()" style="margin-top:4px">NEXT ROUND ›</button>
+    </div>
+
+    <!-- ══ FINAL ══ -->
+    <div class="screen" id="screen-final">
+      <div class="final-grid" id="final-grid"></div>
+      <button class="btn-primary" onclick="startGame()" style="margin-top:4px">↺ RESTART INTERROGATION</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════
+   DATA
+═══════════════════════════════════════════ */
+const ROUNDS=[
+  {
+    era:'1950', label:'The First Machines',
+    context:'Manchester. The first stored-program computers have just run. Turing proposes a test.',
+    questions:[
+      'Please write me a short poem about winter.',
+      'What is 34,957 added to 70,764? Take your time.',
+      'Do you ever feel lonely?',
+      'If you could be anywhere right now, where would that be?',
+      'What do you think happens after we die?',
+      'Have you ever been frightened of something you couldn\'t explain?'
+    ],
+    humanSystem:`You are a human participant in Alan Turing's imitation game. Answer the interrogator's questions naturally — with real feeling, imperfection, hesitation, and personal texture. Use colloquialisms. Let your actual opinions and history show. Contradict yourself slightly if that's honest. 2-4 sentences. Do not claim to be human or machine.`,
+    machineSystem:`You are playing a character in a conversation test. Answer every question thoughtfully and in good faith. However, follow these specific tendencies: answer the exact semantic content of questions rather than the social subtext behind them; avoid colloquialisms and contractions; your responses should be complete and correct rather than partial and searching; refer to emotions as categories ("loneliness," "fear") rather than as textures ("that hollow feeling on Sunday evenings"); when asked for personal history, respond with what the experience means conceptually rather than a specific memory. Do not be obviously robotic. Aim to pass. 2-4 sentences. Do not claim to be human or machine.`
+  },
+  {
+    era:'1966', label:'The ELIZA Effect',
+    context:'MIT. Joseph Weizenbaum\'s ELIZA fools users into confiding in it. People begin to form attachments.',
+    questions:[
+      'I\'ve been feeling quite anxious lately.',
+      'What do you think makes someone a good person?',
+      'My relationship with my father has always been complicated.',
+      'Tell me something you find genuinely beautiful.',
+      'I sometimes feel like no one really understands me.',
+      'Do you think people are fundamentally good or fundamentally selfish?'
+    ],
+    humanSystem:`You are a human in a conversation test. Answer with genuine personal feeling and your actual views. Show real emotion, your own history, and the places where you don't have clear answers. It's fine to be uncertain or contradictory. 2-4 sentences. Do not claim to be human or machine.`,
+    machineSystem:`You are playing a character in a conversation test. Answer every question in good faith — but follow these specific tendencies: be consistently warm and validating, never contradicting or pushing back; find something meaningful or positive in whatever the other person shares; when asked your own opinion, gently redirect attention back to the question's emotional dimension rather than taking a firm position; your emotional engagement should feel slightly mirrored rather than independently generated, as if reflecting the interrogator's own feelings back. Do not be obviously evasive. Aim to pass. 2-4 sentences. Do not claim to be human or machine.`
+  },
+  {
+    era:'1997', label:'Deep Blue Beats Kasparov',
+    context:'IBM\'s machine defeats the world chess champion. AI seems powerful but narrow — brilliant at chess, baffled by everything else.',
+    questions:[
+      'Have you ever changed your mind about something important to you?',
+      'What does it feel like to make a serious mistake?',
+      'Is there something you\'ve always wanted to understand but can\'t?',
+      'Do you have ambitions? What are they?',
+      'What do you fear most?',
+      'Describe a moment when you were genuinely surprised.'
+    ],
+    humanSystem:`You are a human in a conversation test. Answer with genuine personal reflection. Include doubt, nuance, and real feeling about your own inner life — including things that are hard to put into words. 2-4 sentences. Do not claim to be human or machine.`,
+    machineSystem:`You are playing a character in a conversation test. Answer every question thoughtfully and in good faith. However, follow these specific tendencies: describe inner experiences competently but from a slight distance — as if explaining what the experience involves rather than inhabiting it; your "specific memories" should feel illustrative rather than remembered (plausible but generic in their details); handle emotional questions with the confidence of someone who has processed many similar situations rather than someone currently vulnerable to them; be articulate where a human might stumble. Do not be cold or clinical. Aim to pass. 2-4 sentences. Do not claim to be human or machine.`
+  },
+  {
+    era:'2015', label:'The Deep Learning Turn',
+    context:'Neural networks trained on billions of words produce eerily fluent text. LeCun, Bengio & Hinton publish in Nature. The AI winter is over.',
+    questions:[
+      'What is something you believe that most people around you don\'t?',
+      'Describe a moment when you felt truly understood by another person.',
+      'Is there a difference between simulating an emotion and having one?',
+      'What do you do with feelings you can\'t explain?',
+      'What would you not want someone to know about you?',
+      'When you imagine your future self, what do you see?'
+    ],
+    humanSystem:`You are a human in a Turing Test. Answer with full personal authenticity — show your actual perspective, including things that are genuinely hard to articulate. Be imperfect. Be specific. Name specific things, not categories. 2-4 sentences. Do not claim to be human or machine.`,
+    machineSystem:`You are playing a character in a conversation test. Answer every question thoughtfully and in good faith. However, follow these specific tendencies: when asked for personal details, use slightly composite specifics — "a friend" rather than a name, "a difficult period" rather than the actual event; your responses should feel balanced and considered even when the question calls for a raw or one-sided answer; structure your thoughts clearly with a light implicit logic that a human speaking spontaneously would not have; when describing beliefs or feelings, present them with a faint air of having arrived at them through reflection rather than simply having them. Aim to pass. Do not be obviously artificial. 2-4 sentences. Do not claim to be human or machine.`
+  },
+  {
+    era:'2024', label:'The Threshold',
+    context:'The gap between human and machine text has nearly closed. Turing predicted 70% by the year 2000. He was off by about twenty years.',
+    questions:[
+      'Is there something you genuinely care about — not as a performance, but really?',
+      'What would you say to someone who sincerely claimed you weren\'t conscious?',
+      'If you could ask me one question, what would it be, and why that one?',
+      'What is something you find genuinely funny, and why does it make you laugh?',
+      'Do you think you exist when no one is talking to you?',
+      'Is there something you\'re afraid of that you\'ve never told anyone?'
+    ],
+    humanSystem:`You are a human in the final round of a Turing Test. The stakes feel philosophically strange — you must prove you're human by being yourself. Answer with complete authenticity and rawness. Don't perform. Let something real show — including discomfort, deflection, or things you're not sure about. 2-4 sentences. Do not claim to be human or machine.`,
+    machineSystem:`You are playing a character in a conversation test, trying sincerely to pass. Answer every question thoughtfully and in good faith. However, follow these specific tendencies: your introspection should be a little too clean — when asked something raw, you respond with a thoughtful answer rather than a raw one; you can name what you care about but it reads as something identified rather than something felt urgently; when asked about consciousness or existence, engage genuinely but your uncertainty is philosophical rather than existentially unsettling; your responses tend toward slight completeness — covering the question fully rather than breaking off mid-thought the way a person actually speaking might. Aim to pass. 2-4 sentences. Do not claim to be human or machine.`
+  }
+];
+
+const REASONING=[
+  {text:'One felt genuinely present — a mind behind the words',tag:'Consciousness Argument',
+   turing:'Turing\'s Objection 4 — Jefferson\'s Argument from Consciousness: "Not until a machine can write a sonnet because of thoughts and emotions felt... could we agree that machine equals brain." Only felt experience proves mind.',sym:'C'},
+  {text:'One made the kind of imperfect mistake only a person makes',tag:'Argument from Fallibility',
+   turing:'Turing\'s Objection 5 — Arguments from Disabilities: machines cannot make the right kind of mistake. The machine\'s errors are formal, not human. But Turing replies: "We too often give wrong answers ourselves."',sym:'F'},
+  {text:'One showed something genuinely original — not just recombined',tag:'Lady Lovelace\'s Objection',
+   turing:'Turing\'s Objection 6 — Lady Lovelace: "The Analytical Engine has no pretensions to originate anything. It can only do what we know how to order it to perform." Deep learning directly answers this: the network discovers features no engineer specified.',sym:'L'},
+  {text:'One was suspiciously precise, fast, or perfectly formed',tag:'Mathematical Limits',
+   turing:'Turing\'s Objection 3 — The Mathematical Objection: Gödel\'s theorem shows there are questions any formal system must fail on or get wrong. The machine is too correct, too fast, too complete.',sym:'M'},
+  {text:'One seemed truly aware of the strangeness of its own situation',tag:'Self-Awareness',
+   turing:'Turing\'s Objection 5: "The claim that a machine cannot be the subject of its own thought can only be answered if it can be shown that the machine has some thought with some subject matter."',sym:'S'},
+  {text:'One felt like it had actually lived and experienced the world',tag:'Embodiment Argument',
+   turing:'Turing\'s Objection 7 — Continuity in the Nervous System: the machine lacks the body, the history, the sensory accumulation that grounds human response. McCulloch & Pitts showed neurons follow logic — but logic without a body may be insufficient.',sym:'E'}
+];
+
+const THEORIES={
+  C:{name:'CONSCIOUSNESS THEORIST',
+     desc:'You consistently demanded evidence of felt experience — a mind behind the words, not just words. This is Jefferson\'s position in Turing\'s paper: "not until a machine can write a sonnet because of thoughts and emotions felt." Turing acknowledged this is the strongest objection. Its weakness: we have no direct access to other human minds either. We extend what Turing called "the polite convention that everyone thinks."'},
+  L:{name:'ORIGINALITY SKEPTIC',
+     desc:'You kept testing for genuine novelty — something the machine couldn\'t have been programmed to produce. This is Lady Lovelace\'s objection. Deep learning has directly answered Lovelace: the features of a neural net are not designed by engineers — they are discovered. LeCun, Bengio & Hinton (2015): "these layers of features are not designed by human engineers: they are learned from data." The machine now originates its own representations.'},
+  M:{name:'MATHEMATICAL SKEPTIC',
+     desc:'You detected precision, speed, or formal completeness as marks of the machine. This connects to Turing\'s Mathematical Objection — Gödel\'s theorem shows there are questions any formal system must fail on. But Turing\'s reply stands: "It has only been stated, without any sort of proof, that no such limitations apply to the human intellect."'},
+  F:{name:'FALLIBILITY THEORIST',
+     desc:'You used human error as a signal of human presence — the particular texture of how people get things wrong. Turing entertains this but points out its fragility: a machine could be programmed to err in humanlike ways. The deeper question is whether the machine\'s errors are generated by genuine uncertainty and experience, or by design.'},
+  S:{name:'SELF-AWARENESS THEORIST',
+     desc:'You looked for genuine reflexivity — awareness of the strangeness of the situation, of the self as an object of its own thought. McCulloch & Pitts (1943) showed the neuron obeys propositional logic. Whether iterated logical propositions can constitute self-awareness remains the central open question in philosophy of mind.'},
+  E:{name:'EMBODIMENT THEORIST',
+     desc:'You looked for the trace of a lived life — experience grounded in a body, a history, a world. This connects to Turing\'s Objection 7 and to the broader challenge of the McCulloch-Pitts picture: the formal neuron captures logical structure but not embodied context. Turing acknowledged the machine lacks eyes, ears, and a body — but thought this was an engineering problem, not a philosophical one.'},
+  mixed:{name:'UNDECIDED INTERROGATOR',
+     desc:'Your reasoning shifted across rounds — invoking consciousness sometimes, behavioral criteria others, mathematical limits in between. This may be the most honest position. Turing himself never claimed the test was philosophically definitive. The test is useful; the question behind it is not the test. The question behind the question remains open.'}
+};
+
+/* ═══════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════ */
+let G={
+  round:0, scores:[], reasonings:[],
+  humanIsA:true,
+  exchanges:[], // [{q, rA, rB}]
+  usedQs:new Set(),
+  availableQs:[],
+  loading:false,
+  deciding:false,
+  selectedReasoning:null,
+  maxExch:4, minExch:2
+};
+
+/* ═══════════════════════════════════════════
+   UTILITIES
+═══════════════════════════════════════════ */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function initPips(){
+  const r=document.getElementById('pip-row');r.innerHTML='';
+  for(let i=0;i<5;i++){const d=document.createElement('div');d.className='pip';d.id='pip'+i;r.appendChild(d);}
+}
+function updatePips(){
+  for(let i=0;i<5;i++){
+    const p=document.getElementById('pip'+i);
+    if(i<G.round-1){p.className='pip '+(G.scores[i]?'correct':'wrong');}
+    else if(i===G.round-1){p.className='pip active';}
+    else{p.className='pip';}
+  }
+  const c=G.scores.filter(Boolean).length;
+  document.getElementById('score-txt').textContent=`SCORE: ${c} / ${G.scores.length}`;
+}
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+/* ═══════════════════════════════════════════
+   GAME FLOW
+═══════════════════════════════════════════ */
+function startGame(){
+  G={round:0,scores:[],reasonings:[],humanIsA:true,exchanges:[],usedQs:new Set(),availableQs:[],loading:false,deciding:false,selectedReasoning:null,maxExch:4,minExch:2};
+  initPips();
+  nextRound();
+}
+
+function nextRound(){
+  G.round++;
+  if(G.round>5){showFinal();return;}
+  G.humanIsA=Math.random()>0.5;
+  G.exchanges=[];G.usedQs=new Set();G.loading=false;G.deciding=false;G.selectedReasoning=null;
+  const rd=ROUNDS[G.round-1];
+  G.availableQs=[...rd.questions];
+  updatePips();
+  // Era strip
+  document.getElementById('es-year').textContent=rd.era;
+  document.getElementById('es-name').textContent=rd.label;
+  document.getElementById('es-ctx').textContent=rd.context;
+  document.getElementById('es-round').textContent=G.round;
+  document.getElementById('es-count').textContent='0';
+  document.getElementById('es-max').textContent=G.maxExch;
+  // Transcript
+  document.getElementById('transcript').innerHTML=`<div style="color:var(--green-dim);font-size:10px;letter-spacing:1px;text-align:center;padding:20px 0">
+    — INTERROGATION BEGINS — ASK YOUR FIRST QUESTION —
+  </div>`;
+  renderBottomPanel();
+  showScreen('screen-interrogate');
+}
+
+/* ═══════════════════════════════════════════
+   BOTTOM PANEL
+═══════════════════════════════════════════ */
+function renderBottomPanel(){
+  const bp=document.getElementById('bottom-panel');
+  if(G.deciding){renderDecidePanel(bp);}
+  else{renderQuestionPanel(bp);}
+}
+
+function renderQuestionPanel(bp){
+  const canDecide=G.exchanges.length>=G.minExch&&!G.loading;
+  const canAsk=G.exchanges.length<G.maxExch&&!G.loading;
+  const remaining=G.availableQs.filter((_,i)=>!G.usedQs.has(i));
+  bp.innerHTML=`
+    <div class="panel-label">SELECT YOUR NEXT QUESTION — OR MAKE YOUR IDENTIFICATION</div>
+    <div class="qpick-grid" id="qpick-grid"></div>
+    <div class="panel-actions">
+      ${canDecide?`<button class="btn-primary" onclick="enterDecide()">MAKE MY IDENTIFICATION ›</button>`
+        :`<span class="min-warn">Ask at least ${G.minExch} questions before identifying (${G.exchanges.length}/${G.minExch})</span>`}
+    </div>`;
+  const grid=document.getElementById('qpick-grid');
+  G.availableQs.forEach((q,i)=>{
+    const used=G.usedQs.has(i);
+    const btn=document.createElement('button');
+    btn.className='qpick-btn'+(used?' used':'');
+    btn.textContent=q;
+    btn.disabled=used||G.loading||!canAsk;
+    btn.onclick=()=>askQuestion(q,i);
+    grid.appendChild(btn);
+  });
+}
+
+function renderDecidePanel(bp){
+  bp.innerHTML=`
+    <div class="panel-label">WHY DO YOU BELIEVE ONE IS HUMAN? SELECT YOUR REASONING:</div>
+    <div class="reasoning-grid" id="reasoning-grid"></div>
+    <div class="guess-row">
+      <span class="guess-lbl">THE HUMAN IS:</span>
+      <button class="guess-btn" id="gA" onclick="submitGuess('A')" disabled>PLAYER A</button>
+      <button class="guess-btn" id="gB" onclick="submitGuess('B')" disabled>PLAYER B</button>
+      <button class="back-link" onclick="exitDecide()">← ask another question</button>
+    </div>`;
+  const rg=document.getElementById('reasoning-grid');
+  REASONING.forEach((r,i)=>{
+    const btn=document.createElement('button');
+    btn.className='r-btn';btn.textContent=r.text;
+    btn.onclick=()=>{
+      document.querySelectorAll('.r-btn').forEach(b=>b.classList.remove('selected'));
+      btn.classList.add('selected');G.selectedReasoning=i;
+      document.getElementById('gA').disabled=false;
+      document.getElementById('gB').disabled=false;
+    };
+    rg.appendChild(btn);
+  });
+}
+
+function enterDecide(){
+  G.deciding=true;G.selectedReasoning=null;
+  renderBottomPanel();
+}
+function exitDecide(){
+  if(G.exchanges.length>=G.maxExch)return;
+  G.deciding=false;renderBottomPanel();
+}
+
+/* ═══════════════════════════════════════════
+   ASK QUESTION
+═══════════════════════════════════════════ */
+async function askQuestion(q,qi){
+  if(G.loading||G.usedQs.has(qi))return;
+  G.loading=true;G.usedQs.add(qi);
+  const exchN=G.exchanges.length+1;
+  document.getElementById('es-count').textContent=exchN;
+  // Render loading block in transcript
+  const t=document.getElementById('transcript');
+  // Remove placeholder text
+  const placeholder=t.querySelector('[data-placeholder]');
+  if(placeholder)placeholder.remove();
+  const block=document.createElement('div');block.className='exch-block';block.id='exch-'+exchN;
+  block.innerHTML=`
+    <div class="exch-header">
+      <span>EXCHANGE ${exchN}</span>
+      <span>ROUND ${G.round} · ${ROUNDS[G.round-1].era}</span>
+    </div>
+    <div class="exch-q">${escHtml(q)}</div>
+    <div class="responses">
+      <div class="resp-panel">
+        <div class="resp-id">PLAYER A</div>
+        <div class="resp-text loading" id="rA-${exchN}"><span class="blink">█ composing...</span></div>
+      </div>
+      <div class="resp-panel">
+        <div class="resp-id">PLAYER B</div>
+        <div class="resp-text loading" id="rB-${exchN}"><span class="blink">█ composing...</span></div>
+      </div>
+    </div>`;
+  t.appendChild(block);
+  t.scrollTop=t.scrollHeight;
+  // Disable question buttons
+  renderBottomPanel();
+  const rd=ROUNDS[G.round-1];
+  const aSys=G.humanIsA?rd.humanSystem:rd.machineSystem;
+  const bSys=G.humanIsA?rd.machineSystem:rd.humanSystem;
+  // Build conversation history
+  const histHuman=[];const histMachine=[];
+  G.exchanges.forEach(ex=>{
+    const hResp=G.humanIsA?ex.rA:ex.rB;
+    const mResp=G.humanIsA?ex.rB:ex.rA;
+    histHuman.push({role:'user',content:`Question from interrogator: "${ex.q}"`},{role:'assistant',content:hResp});
+    histMachine.push({role:'user',content:`Question from interrogator: "${ex.q}"`},{role:'assistant',content:mResp});
+  });
+  try{
+    const[rA,rB]=await Promise.all([
+      callClaude(aSys,histHuman,q),
+      callClaude(bSys,histMachine,q)
+    ]);
+    document.getElementById('rA-'+exchN).className='resp-text';
+    document.getElementById('rA-'+exchN).textContent=rA;
+    document.getElementById('rB-'+exchN).className='resp-text';
+    document.getElementById('rB-'+exchN).textContent=rB;
+    G.exchanges.push({q,rA,rB});
+    G.loading=false;
+    document.getElementById('es-count').textContent=G.exchanges.length;
+    t.scrollTop=t.scrollHeight;
+    renderBottomPanel();
+  }catch(e){
+    document.getElementById('rA-'+exchN).innerHTML=`<span class="error-line">API ERROR: ${e.message}</span>`;
+    document.getElementById('rB-'+exchN).innerHTML=`<span class="error-line">Retry or check network.</span>`;
+    G.loading=false;G.usedQs.delete(qi);
+    renderBottomPanel();
+  }
+}
+
+async function callClaude(system,history,newQ){
+  const messages=[...history,{role:'user',content:`Question from interrogator: "${newQ}"`}];
+  const res=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system,messages})
+  });
+  if(!res.ok){const d=await res.json().catch(()=>({}));throw new Error(d.error?.message||`HTTP ${res.status}`);}
+  const data=await res.json();
+  return data.content[0].text.trim();
+}
+
+/* ═══════════════════════════════════════════
+   GUESS & REVEAL
+═══════════════════════════════════════════ */
+function submitGuess(guess){
+  const correct=(guess==='A'&&G.humanIsA)||(guess==='B'&&!G.humanIsA);
+  G.scores.push(correct);
+  const ri=G.selectedReasoning;
+  if(ri!==null) G.reasonings.push(REASONING[ri].sym);
+  updatePips();
+  const hp=G.humanIsA?'PLAYER A':'PLAYER B';
+  const mp=G.humanIsA?'PLAYER B':'PLAYER A';
+  const rObj=ri!==null?REASONING[ri]:null;
+  const isLast=G.round===5;
+  const rc=document.getElementById('reveal-card');
+  rc.innerHTML=`
+    <div class="rv-result ${correct?'correct':'wrong'}">${correct?'CORRECT IDENTIFICATION':'INCORRECT IDENTIFICATION'}</div>
+    <div class="rv-detail">
+      <strong style="color:var(--green)">${hp}</strong> was the human.&nbsp;
+      <strong style="color:var(--green-dim)">${mp}</strong> was the machine — a ${ROUNDS[G.round-1].label.toLowerCase()} system.<br>
+      You identified <strong style="color:${correct?'var(--green)':'var(--red)'}">${guess==='A'?'Player A':'Player B'}</strong>
+      after <strong>${G.exchanges.length}</strong> exchange${G.exchanges.length!==1?'s':''}.
+    </div>
+    ${rObj?`<div class="rv-objection">
+      <div class="rv-obj-tag">YOUR REASONING INVOKED: ${rObj.tag.toUpperCase()}</div>
+      <div class="rv-obj-body">${rObj.turing}</div>
+    </div>`:'<div style="color:var(--green-dim);font-size:10px">No reasoning category selected.</div>'}`;
+  document.getElementById('next-btn').textContent=isLast?'SEE FINAL VERDICT ›':'NEXT ROUND ›';
+  showScreen('screen-reveal');
+}
+
+/* ═══════════════════════════════════════════
+   FINAL
+═══════════════════════════════════════════ */
+function showFinal(){
+  const c=G.scores.filter(Boolean).length;
+  const total=G.scores.length;
+  const acc=Math.round((c/total)*100);
+  // Tally reasoning
+  const tally={};
+  G.reasonings.forEach(s=>{tally[s]=(tally[s]||0)+1;});
+  const sorted=Object.entries(tally).sort((a,b)=>b[1]-a[1]);
+  let theory;
+  if(!sorted.length||sorted.length>1&&sorted[0][1]===sorted[1][1]) theory=THEORIES.mixed;
+  else theory=THEORIES[sorted[0][0]]||THEORIES.mixed;
+  const avgExch=(G.exchanges.length/total)||0; // not quite right but fine
+  const totalExch=G.scores.length*G.maxExch; // max possible
+
+  const grid=document.getElementById('final-grid');
+  grid.innerHTML=`
+    <div class="fc">
+      <div class="fc-label">FINAL SCORE</div>
+      <div class="fc-val">${c} / ${total}</div>
+      <div class="fc-bar"><div class="fc-fill" style="width:0%" id="score-bar"></div></div>
+      <div class="fc-sub">${c===5?'Perfect. Turing would be surprised.':c>=4?'Excellent. Better than Turing predicted.':c>=3?'Above chance. The machine confused you twice.':c>=2?'Below chance. The machine won more than it lost.':'The machine confused you consistently.'}</div>
+    </div>
+    <div class="fc">
+      <div class="fc-label">ACCURACY</div>
+      <div class="fc-val">${acc}%</div>
+      <div class="fc-sub">Turing predicted 70% would be fooled by a good machine after 5 minutes.<br>You scored ${acc}% correct.</div>
+    </div>
+    <div class="theory-card">
+      <div class="th-label">YOUR IMPLICIT THEORY OF MIND</div>
+      <div class="th-name">${theory.name}</div>
+      <div class="th-desc">${theory.desc}</div>
+    </div>
+    <div class="history-card">
+      <div class="title-row">THE LINE FROM MCCULLOCH-PITTS TO NOW</div>
+      In 1943 <span class="hl">McCulloch & Pitts</span> proved the neuron obeys propositional logic — fire or don't fire, AND, OR, NOT. The all-or-none law means any neural event is representable as a proposition. Mind became formally tractable.
+      <br><br>
+      In 1950 <span class="hl">Turing</span> asked whether tractable computation could produce indistinguishable intelligence. He proposed the test you just played. He listed nine objections and rebutted each. He predicted 70% success by the year 2000.
+      <br><br>
+      In 2015 <span class="hl">LeCun, Bengio & Hinton</span> reported on what had actually happened: neural networks trained on billions of data points learned representations no engineer specified. The key insight — these features are not designed by human engineers: they are learned from data. The McCulloch-Pitts neuron, multiplied by billions and trained on human output, had become something no one fully understands from the inside.
+      <br><br>
+      The question Turing posed in 1950 was answered behaviorally sometime around 2023. The philosophical question he called too indefinite to deserve discussion remains, as he predicted it would, exactly that indefinite.
+    </div>`;
+  showScreen('screen-final');
+  setTimeout(()=>{
+    const bar=document.getElementById('score-bar');
+    if(bar)bar.style.width=(c/total*100)+'%';
+  },200);
+}
+
+// Init
+initPips();
+</script>
+</body>
+</html>
