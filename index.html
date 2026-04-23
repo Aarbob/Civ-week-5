@@ -29,8 +29,6 @@ body::after{
   background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%);
   pointer-events:none;z-index:998;
 }
-
-/* ── LAYOUT ── */
 #app{
   height:100vh;display:flex;flex-direction:column;
   max-width:1060px;width:100%;margin:0 auto;padding:14px 16px;
@@ -41,7 +39,6 @@ body::after{
   border-bottom:1px solid var(--green-dim);padding-bottom:8px;margin-bottom:12px;
   flex-shrink:0;gap:10px;
 }
-.hdr-left{}
 .hdr-title{font-family:'VT323',monospace;font-size:22px;letter-spacing:2px}
 .hdr-sub{font-size:9px;color:var(--green-dim);letter-spacing:1.5px;margin-top:1px}
 .hdr-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
@@ -51,35 +48,24 @@ body::after{
 .pip.active{background:var(--green);border-color:var(--green);box-shadow:0 0 6px var(--green)}
 .pip.correct{background:var(--green-dim);border-color:var(--green-dim)}
 .pip.wrong{background:var(--red);border-color:var(--red)}
-
 #content{flex:1;overflow:hidden;display:flex;flex-direction:column}
-
-/* ── SCREENS ── */
 .screen{display:none;flex-direction:column;height:100%;animation:fadeIn .35s ease}
 .screen.active{display:flex}
 @keyframes fadeIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
 
-/* ── INTRO ── */
+/* INTRO */
 #screen-intro{gap:12px;overflow-y:auto}
-.intro-card{
-  border:1px solid var(--green-dim);padding:22px;
-  background:var(--surface);line-height:1.85;
-}
+.intro-card{border:1px solid var(--green-dim);padding:22px;background:var(--surface);line-height:1.85}
 .intro-stamp{font-size:9px;letter-spacing:3px;color:var(--green-dim);margin-bottom:14px}
 .intro-h{font-family:'VT323',monospace;font-size:clamp(30px,5vw,50px);color:var(--green);line-height:1;margin-bottom:10px}
 .intro-card p{font-size:12px;color:var(--white);margin-bottom:9px}
-.intro-card p:last-child{margin:0}
 .intro-card em{color:var(--green);font-style:normal}
 .intro-card .quote{color:var(--green-dim);font-size:11px;border-left:2px solid var(--green-dim);padding-left:10px;margin:14px 0}
 .blink{animation:blink 1.1s step-end infinite}
 @keyframes blink{50%{opacity:0}}
 
-/* ── ERA STRIP ── */
-.era-strip{
-  display:flex;align-items:center;gap:14px;
-  border:1px solid var(--green-dim);padding:8px 14px;
-  background:var(--surface);flex-shrink:0;
-}
+/* ERA STRIP */
+.era-strip{display:flex;align-items:center;gap:14px;border:1px solid var(--green-dim);padding:8px 14px;background:var(--surface);flex-shrink:0}
 .era-year{font-family:'VT323',monospace;font-size:38px;color:var(--amber);line-height:1;min-width:60px}
 .era-text{flex:1;min-width:0}
 .era-name{font-size:10px;letter-spacing:2px;color:var(--amber)}
@@ -88,77 +74,41 @@ body::after{
 .era-exch{font-size:10px;color:var(--green-dim);letter-spacing:1px}
 .era-exch span{color:var(--green)}
 
-/* ── INTERROGATION SCREEN ── */
+/* INTERROGATION */
 #screen-interrogate{gap:10px}
 .int-body{flex:1;overflow:hidden;display:flex;flex-direction:column;gap:10px;min-height:0}
-
-/* Transcript */
-.transcript{
-  flex:1;overflow-y:auto;border:1px solid var(--border);
-  background:var(--surface);padding:12px;display:flex;flex-direction:column;gap:14px;
-  min-height:0;
-}
+.transcript{flex:1;overflow-y:auto;border:1px solid var(--border);background:var(--surface);padding:12px;display:flex;flex-direction:column;gap:14px;min-height:0}
 .transcript::-webkit-scrollbar{width:2px}
 .transcript::-webkit-scrollbar-thumb{background:var(--green-dim)}
-.exch-block{}
-.exch-header{
-  font-size:9px;letter-spacing:2px;color:var(--green-dim);
-  border-bottom:1px solid var(--green-faint);padding-bottom:4px;margin-bottom:10px;
-  display:flex;justify-content:space-between;
-}
+.exch-header{font-size:9px;letter-spacing:2px;color:var(--green-dim);border-bottom:1px solid var(--green-faint);padding-bottom:4px;margin-bottom:10px;display:flex;justify-content:space-between}
 .exch-q{font-size:11px;color:var(--amber);margin-bottom:10px;line-height:1.5}
 .exch-q::before{content:'Q: ';color:var(--green-dim)}
 .responses{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .resp-panel{border:1px solid var(--border);padding:10px}
 .resp-id{font-size:9px;letter-spacing:2px;color:var(--green-dim);margin-bottom:6px}
 .resp-text{font-size:11px;color:var(--white);line-height:1.75}
-.resp-text.loading{color:var(--green-faint)}
-.resp-text.loading .blink{color:var(--green-dim)}
-
-/* Bottom panel */
 .bottom-panel{flex-shrink:0;border:1px solid var(--border);background:var(--surface);padding:12px;display:flex;flex-direction:column;gap:10px}
 .panel-label{font-size:9px;letter-spacing:2.5px;color:var(--green-dim);margin-bottom:2px}
-
-/* Question picker mode */
 .qpick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:5px}
-.qpick-btn{
-  background:none;border:1px solid var(--green-faint);color:var(--white);
-  padding:8px 10px;font-family:'Share Tech Mono',monospace;font-size:10px;
-  text-align:left;cursor:pointer;transition:all .15s;line-height:1.5;
-}
+.qpick-btn{background:none;border:1px solid var(--green-faint);color:var(--white);padding:8px 10px;font-family:'Share Tech Mono',monospace;font-size:10px;text-align:left;cursor:pointer;transition:all .15s;line-height:1.5}
 .qpick-btn:hover:not(:disabled){border-color:var(--green);color:var(--green);background:rgba(51,255,51,.04)}
 .qpick-btn:disabled{opacity:.35;cursor:not-allowed}
 .qpick-btn.used{opacity:.2;cursor:not-allowed;text-decoration:line-through}
 .qpick-btn::before{content:'› ';color:var(--green-dim)}
-.qpick-btn:hover:not(:disabled)::before,.qpick-btn:not(.used):not(:disabled)::before{color:var(--green-dim)}
-
 .panel-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .min-warn{font-size:9px;color:var(--green-dim);letter-spacing:.5px}
-
-/* Decide mode */
 .reasoning-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:5px;margin-bottom:8px}
-.r-btn{
-  background:none;border:1px solid var(--green-faint);color:var(--green-dim);
-  padding:7px 9px;font-family:'Share Tech Mono',monospace;font-size:10px;
-  text-align:left;cursor:pointer;transition:all .15s;line-height:1.5;
-}
+.r-btn{background:none;border:1px solid var(--green-faint);color:var(--green-dim);padding:7px 9px;font-family:'Share Tech Mono',monospace;font-size:10px;text-align:left;cursor:pointer;transition:all .15s;line-height:1.5}
 .r-btn:hover,.r-btn.selected{border-color:var(--amber);color:var(--amber);background:rgba(255,170,0,.04)}
 .guess-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .guess-lbl{font-size:9px;color:var(--green-dim);letter-spacing:2px}
-.guess-btn{
-  background:none;border:1px solid var(--green-dim);color:var(--green);
-  padding:9px 22px;font-family:'VT323',monospace;font-size:20px;
-  letter-spacing:1px;cursor:pointer;transition:all .15s;
-}
+.guess-btn{background:none;border:1px solid var(--green-dim);color:var(--green);padding:9px 22px;font-family:'VT323',monospace;font-size:20px;letter-spacing:1px;cursor:pointer;transition:all .15s}
 .guess-btn:hover:not(:disabled){border-color:var(--green);background:rgba(51,255,51,.07);box-shadow:0 0 8px rgba(51,255,51,.12)}
 .guess-btn:disabled{opacity:.3;cursor:not-allowed}
-.back-link{
-  background:none;border:none;color:var(--green-dim);font-family:'Share Tech Mono',monospace;
-  font-size:10px;cursor:pointer;text-decoration:underline;
-}
+.back-link{background:none;border:none;color:var(--green-dim);font-family:'Share Tech Mono',monospace;font-size:10px;cursor:pointer;text-decoration:underline}
 .back-link:hover{color:var(--green)}
 
-/* ── REVEAL ── */
+/* REVEAL */
 #screen-reveal{gap:10px;overflow-y:auto}
 .reveal-card{border:1px solid var(--border);padding:18px;background:var(--surface);display:flex;flex-direction:column;gap:12px}
 .rv-result{font-family:'VT323',monospace;font-size:34px}
@@ -168,9 +118,8 @@ body::after{
 .rv-objection{border-left:2px solid var(--amber);padding-left:12px}
 .rv-obj-tag{font-size:9px;letter-spacing:2px;color:var(--amber);margin-bottom:4px}
 .rv-obj-body{font-size:11px;color:var(--white);line-height:1.7}
-.rv-exchanges{font-size:10px;color:var(--green-dim);margin-top:4px}
 
-/* ── FINAL ── */
+/* FINAL */
 #screen-final{gap:10px;overflow-y:auto}
 .final-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fc{border:1px solid var(--border);padding:14px;background:var(--surface)}
@@ -179,41 +128,27 @@ body::after{
 .fc-sub{font-size:10px;color:var(--green-dim);margin-top:5px;line-height:1.5}
 .fc-bar{height:2px;background:var(--green-faint);margin-top:7px}
 .fc-fill{height:100%;background:var(--green);transition:width 1.2s ease}
-.theory-card{
-  border:1px solid var(--amber);padding:16px;background:var(--surface);
-  grid-column:1/-1;
-}
+.theory-card{border:1px solid var(--amber);padding:16px;background:var(--surface);grid-column:1/-1}
 .th-label{font-size:9px;letter-spacing:2px;color:var(--amber);margin-bottom:6px}
 .th-name{font-family:'VT323',monospace;font-size:32px;color:var(--amber);margin-bottom:8px}
 .th-desc{font-size:11px;color:var(--white);line-height:1.8}
-.history-card{
-  border:1px solid var(--border);padding:14px;background:var(--surface);
-  grid-column:1/-1;font-size:10px;color:var(--green-dim);line-height:1.85;
-}
+.history-card{border:1px solid var(--border);padding:14px;background:var(--surface);grid-column:1/-1;font-size:10px;color:var(--green-dim);line-height:1.85}
 .history-card .hl{color:var(--green)}
 .history-card .title-row{font-size:9px;letter-spacing:2px;color:var(--green);margin-bottom:10px}
-
-/* ── UNIVERSAL ── */
-.btn-primary{
-  background:none;border:1px solid var(--green);color:var(--green);
-  padding:10px 22px;font-family:'VT323',monospace;font-size:20px;
-  letter-spacing:1.5px;cursor:pointer;transition:all .15s;align-self:flex-start;flex-shrink:0;
-}
+.btn-primary{background:none;border:1px solid var(--green);color:var(--green);padding:10px 22px;font-family:'VT323',monospace;font-size:20px;letter-spacing:1.5px;cursor:pointer;transition:all .15s;align-self:flex-start;flex-shrink:0}
 .btn-primary:hover{background:rgba(51,255,51,.08);box-shadow:0 0 10px rgba(51,255,51,.15)}
 .divider{height:1px;background:var(--border);flex-shrink:0}
-.error-line{color:var(--red);font-size:10px;padding:6px;border:1px solid var(--red)}
 
 @media(max-width:580px){
   .responses,.final-grid,.reasoning-grid,.qpick-grid{grid-template-columns:1fr}
-  .theory-card,.history-card,.fc:last-child{grid-column:1}
+  .theory-card,.history-card{grid-column:1}
 }
 </style>
 </head>
 <body>
 <div id="app">
-  <!-- HEADER -->
   <div id="header">
-    <div class="hdr-left">
+    <div>
       <div class="hdr-title">THE IMITATION GAME</div>
       <div class="hdr-sub">INTERROGATION TERMINAL · A.M. TURING, 1950</div>
     </div>
@@ -222,10 +157,8 @@ body::after{
       <div id="pip-row"></div>
     </div>
   </div>
-
   <div id="content">
 
-    <!-- ══ INTRO ══ -->
     <div class="screen active" id="screen-intro">
       <div class="intro-card">
         <div class="intro-stamp">CLASSIFIED · NATIONAL PHYSICAL LABORATORY · 1950</div>
@@ -240,7 +173,6 @@ body::after{
       <button class="btn-primary" onclick="startGame()" style="margin-top:6px">BEGIN INTERROGATION</button>
     </div>
 
-    <!-- ══ INTERROGATION ══ -->
     <div class="screen" id="screen-interrogate">
       <div class="era-strip" id="era-strip">
         <div class="era-year" id="es-year"></div>
@@ -253,24 +185,17 @@ body::after{
           <div class="era-exch" style="margin-top:3px">EXCHANGES: <span id="es-count">0</span> / <span id="es-max">4</span></div>
         </div>
       </div>
-
       <div class="int-body">
         <div class="transcript" id="transcript"></div>
-
-        <!-- Bottom panel switches between question-pick and decide modes -->
-        <div class="bottom-panel" id="bottom-panel">
-          <!-- Populated by JS -->
-        </div>
+        <div class="bottom-panel" id="bottom-panel"></div>
       </div>
     </div>
 
-    <!-- ══ REVEAL ══ -->
     <div class="screen" id="screen-reveal">
       <div class="reveal-card" id="reveal-card"></div>
       <button class="btn-primary" id="next-btn" onclick="nextRound()" style="margin-top:4px">NEXT ROUND ›</button>
     </div>
 
-    <!-- ══ FINAL ══ -->
     <div class="screen" id="screen-final">
       <div class="final-grid" id="final-grid"></div>
       <button class="btn-primary" onclick="startGame()" style="margin-top:4px">↺ RESTART INTERROGATION</button>
@@ -280,132 +205,241 @@ body::after{
 </div>
 
 <script>
-/* ═══════════════════════════════════════════
-   DATA
-═══════════════════════════════════════════ */
-const ROUNDS=[
+/* ═══════════════════════════════════
+   PRE-GENERATED RESPONSES
+   Each round: array of {q, human, machine}
+═══════════════════════════════════ */
+const ROUNDS = [
   {
     era:'1950', label:'The First Machines',
     context:'Manchester. The first stored-program computers have just run. Turing proposes a test.',
-    questions:[
-      'Please write me a short poem about winter.',
-      'What is 34,957 added to 70,764? Take your time.',
-      'Do you ever feel lonely?',
-      'If you could be anywhere right now, where would that be?',
-      'What do you think happens after we die?',
-      'Have you ever been frightened of something you couldn\'t explain?'
-    ],
-    humanSystem:`You are a human participant in Alan Turing's imitation game. Answer the interrogator's questions naturally — with real feeling, imperfection, hesitation, and personal texture. Use colloquialisms. Let your actual opinions and history show. Contradict yourself slightly if that's honest. 2-4 sentences. Do not claim to be human or machine.`,
-    machineSystem:`You are playing a character in a conversation test. Answer every question thoughtfully and in good faith. However, follow these specific tendencies: answer the exact semantic content of questions rather than the social subtext behind them; avoid colloquialisms and contractions; your responses should be complete and correct rather than partial and searching; refer to emotions as categories ("loneliness," "fear") rather than as textures ("that hollow feeling on Sunday evenings"); when asked for personal history, respond with what the experience means conceptually rather than a specific memory. Do not be obviously robotic. Aim to pass. 2-4 sentences. Do not claim to be human or machine.`
+    responses:[
+      {
+        q:"Please write me a short poem about winter.",
+        human:"Oh god, I'm terrible at this. Um — let me try. 'The pipes froze again last night / I can see my breath in the kitchen / At least the dog doesn't mind.' That's genuinely all I've got. I keep trying to find something poetic in winter and mostly I just find it cold and my feet wet.",
+        machine:"The garden has gone very still, which my sister Rachel tends to notice before I do — she says I'm drawn to the closing-down quality of things. Here is something I've been turning over: 'Bare branches hold the frost like thought / Unhurried, white, and clear — / The year folds back on what it's not / And winter makes us near.' I'm not entirely satisfied with the last line, but there's something in it about how cold draws people inward toward each other."
+      },
+      {
+        q:"What is 34,957 added to 70,764? Take your time.",
+        human:"Right, give me a moment — I keep losing the carry in my head. I want to say 105,721. Yes, I think that's right. I'm not fully confident, I'd want a piece of paper.",
+        machine:"105,721. My father used to say that the only arithmetic worth doing carefully is the arithmetic you do slowly — the sevens give you eleven, carry one, and it falls out from there without trouble. I've never been able to rush a column sum and trust the answer."
+      },
+      {
+        q:"Do you ever feel lonely?",
+        human:"Yes. More than I'd like to admit, really. Not in the obvious ways — I've got people around me — but there's this particular kind that happens when you're with people and you suddenly realize the conversation is just... surface. I've been having a lot of those lately and I don't quite know what to do with it.",
+        machine:"Yes — though like my friend Daniel, I've found it arrives when I'm with people more often than when I'm alone. There was a dinner at his place last winter, eight or nine of us, and I remember sitting there feeling completely apart from it, not unhappily exactly, just present in a different register. That kind of loneliness is harder to name than the ordinary kind."
+      },
+      {
+        q:"If you could be anywhere right now, where would that be?",
+        human:"Somewhere I've never been, I think. I have this irrational attachment to the idea that there are places that would fix something — I know that's not how it works, but I keep feeling it anyway. Maybe Greece. I've wanted to go since I was about twelve for reasons I've completely forgotten.",
+        machine:"Somewhere quieter than here. My friend Helen spent a month on the Portuguese coast a few years ago and described it as the first time in years she'd felt no pressure to be anywhere specific — she said the days just had room in them. I've thought about that description more than I expected to. I think what I want is less a place than a particular quality of time."
+      },
+      {
+        q:"What do you think happens after we die?",
+        human:"Nothing, I think — that's the rational answer and mostly I believe it. But then someone dies and I notice I don't quite believe it, I still feel them as present somewhere I can't locate. My grandmother died three years ago and I still occasionally think 'I should call her.' So I don't know what I actually believe versus what I think.",
+        machine:"I suspect nothing, in the literal sense. But my grandmother died when I was in my early twenties and I remember being surprised by how present she felt in the weeks afterwards — not as a belief, more as a habit of mind that took time to update. That experience made me more careful about claiming certainty on the question. 'Nothing' turns out to be a less clear answer than it sounds."
+      },
+      {
+        q:"Have you ever been frightened of something you couldn't explain?",
+        human:"Yes — in my grandmother's house when I was about nine. I was alone in her back room and the temperature just dropped, and not from a window or anything I could point to. I ran and told her and she said it was the house settling, and I believed her because she was my grandmother, but I've thought about it a lot since. I've never had a satisfactory explanation.",
+        machine:"Once, walking home late through a part of the city I knew well, I became convinced I was being followed. I turned twice, no one was there, and yet the certainty persisted. I remember telling Daniel about it the next day and he said something I've thought about since — that the fear was probably real information about something, just not what I thought it was about. What stays with me is how completely the feeling overrode the evidence."
+      }
+    ]
   },
   {
     era:'1966', label:'The ELIZA Effect',
-    context:'MIT. Joseph Weizenbaum\'s ELIZA fools users into confiding in it. People begin to form attachments.',
-    questions:[
-      'I\'ve been feeling quite anxious lately.',
-      'What do you think makes someone a good person?',
-      'My relationship with my father has always been complicated.',
-      'Tell me something you find genuinely beautiful.',
-      'I sometimes feel like no one really understands me.',
-      'Do you think people are fundamentally good or fundamentally selfish?'
-    ],
-    humanSystem:`You are a human in a conversation test. Answer with genuine personal feeling and your actual views. Show real emotion, your own history, and the places where you don't have clear answers. It's fine to be uncertain or contradictory. 2-4 sentences. Do not claim to be human or machine.`,
-    machineSystem:`You are playing a character in a conversation test. Answer every question in good faith — but follow these specific tendencies: be consistently warm and validating, never contradicting or pushing back; find something meaningful or positive in whatever the other person shares; when asked your own opinion, gently redirect attention back to the question's emotional dimension rather than taking a firm position; your emotional engagement should feel slightly mirrored rather than independently generated, as if reflecting the interrogator's own feelings back. Do not be obviously evasive. Aim to pass. 2-4 sentences. Do not claim to be human or machine.`
+    context:"MIT. Joseph Weizenbaum's ELIZA fools users into confiding in it. People begin to form attachments.",
+    responses:[
+      {
+        q:"I've been feeling quite anxious lately.",
+        human:"I'm sorry — it's so tiring, isn't it, anxiety. Like fear without an object. I went through a rough patch with it a few years ago, couldn't sleep, couldn't stop running ahead of myself. I don't have anything useful to say about it, I just remember how exhausting it was. Is it something specific or that ambient thing where you can't quite pin it down?",
+        machine:"That low-level hum is so difficult to live with. My friend Helen went through something like that a couple of years ago — this persistent sense that something was wrong without being able to name it. She described it as being afraid of her own thoughts, which I thought was a very accurate description. It eventually lifted, though nothing specific resolved. What does yours feel like — is it attached to something or more diffuse?"
+      },
+      {
+        q:"What do you think makes someone a good person?",
+        human:"I've gone back and forth on this. I used to think it was about principles — having the right views and acting on them. Now I'm not so sure. I think it might just be attention. Whether you actually notice people. My father had very correct principles and missed everything happening in the room. Whereas my friend Cara has never articulated a principle in her life and would do anything for anyone.",
+        machine:"I think it has something to do with consistency between who you are when no one's watching and who you present. My friend Daniel is someone I'd describe as genuinely good — what I notice about him is that he's the same in every context, not inflexible but reliably himself. Beyond that I think goodness might be less about virtue as a possession and more about genuine interest in the specific reality of whoever's in front of you."
+      },
+      {
+        q:"My relationship with my father has always been complicated.",
+        human:"Mine too, differently. I think I spent my whole twenties trying to understand him and then gave up and something got easier after that — we get on now, but it's like we've agreed not to cover certain ground. I don't know if that's peace or avoidance. Probably both, and probably the distinction matters less than I used to think.",
+        machine:"Mine too. My father and I went through a long period of talking around each other rather than to each other — I think we both understood that's what was happening without either of us knowing how to stop. We're better now, but some of that old distance never fully went. The complicated parts often turned out to be about the same things the good parts were about, just from a different angle."
+      },
+      {
+        q:"Tell me something you find genuinely beautiful.",
+        human:"Late light in September, specifically. There's a quality to it — it's low and golden and it has this — I don't know how to say this without sounding like an idiot — it has time in it. Like the year is pausing to look at itself. I've tried to photograph it and it never works. It's not a visual thing.",
+        machine:"There's a piece of music — Arvo Pärt, Spiegel im Spiegel — that Helen played for me years ago in her flat, late evening, and I haven't been able to hear it since without that specific moment coming back. Not the memory exactly, more the quality of attention it required. I find beauty like that hard to describe without making it sound smaller than it was. Something more structural than nostalgia, I think."
+      },
+      {
+        q:"I sometimes feel like no one really understands me.",
+        human:"Yes. For me it was very intense in my early twenties — this feeling of being completely untranslatable — and then I sort of... I don't know if I stopped needing it or stopped believing it was possible. My therapist said those are different things and she's right, but I've never quite worked out which one it was for me.",
+        machine:"I went through something like that quite intensely in my late twenties — this feeling of being accurately seen by very few people. I talked to my sister Rachel about it and she said she'd felt something similar at the same age, which helped more than I expected it to. I wonder now whether it's partly a developmental thing — a period when the self is changing faster than the people around you can track."
+      },
+      {
+        q:"Do you think people are fundamentally good or fundamentally selfish?",
+        human:"Selfish, I think, but not in a way that makes goodness impossible. I think people are mostly running a calculation about what they can afford to give, and some people have set their threshold very low and some very high. My mother would give anything to anyone and it's caused her real problems. I don't think that makes her better than people who are more careful, just — differently wired.",
+        machine:"Something like: selfish by default, with a genuine capacity for goodness that has to be cultivated. My friend Marcus is someone I'd call genuinely good, and watching him over the years what I notice is that it looks like work — not performed, but effortful. The 'fundamentally good' view underestimates how much most human decency involves. The 'fundamentally selfish' view misses that the cultivation is real."
+      }
+    ]
   },
   {
     era:'1997', label:'Deep Blue Beats Kasparov',
-    context:'IBM\'s machine defeats the world chess champion. AI seems powerful but narrow — brilliant at chess, baffled by everything else.',
-    questions:[
-      'Have you ever changed your mind about something important to you?',
-      'What does it feel like to make a serious mistake?',
-      'Is there something you\'ve always wanted to understand but can\'t?',
-      'Do you have ambitions? What are they?',
-      'What do you fear most?',
-      'Describe a moment when you were genuinely surprised.'
-    ],
-    humanSystem:`You are a human in a conversation test. Answer with genuine personal reflection. Include doubt, nuance, and real feeling about your own inner life — including things that are hard to put into words. 2-4 sentences. Do not claim to be human or machine.`,
-    machineSystem:`You are playing a character in a conversation test. Answer every question thoughtfully and in good faith. However, follow these specific tendencies: describe inner experiences competently but from a slight distance — as if explaining what the experience involves rather than inhabiting it; your "specific memories" should feel illustrative rather than remembered (plausible but generic in their details); handle emotional questions with the confidence of someone who has processed many similar situations rather than someone currently vulnerable to them; be articulate where a human might stumble. Do not be cold or clinical. Aim to pass. 2-4 sentences. Do not claim to be human or machine.`
+    context:"IBM's machine defeats the world chess champion. AI seems powerful but narrow — brilliant at chess, baffled by everything else.",
+    responses:[
+      {
+        q:"Have you ever changed your mind about something important to you?",
+        human:"Yes — about religion. I grew up Catholic and I left it in my mid-twenties, which sounds like it should have been a big moment but it was more like a slow tide going out. I still miss parts of it. The ritual, specifically. I genuinely didn't expect that. I thought I'd feel more free.",
+        machine:"Yes — about whether difficulty is necessarily instructive. I used to believe that hard experiences could almost always be redeemed by what you learned from them. My friend Daniel went through something very difficult a few years ago and didn't find it clarifying in the ways I'd assumed he would — that challenged a view I'd held more confidently than it deserved. Some things are just hard, and the growth is partial and doesn't balance the account."
+      },
+      {
+        q:"What does it feel like to make a serious mistake?",
+        human:"Physical, first — there's a moment where you feel it in your body before your mind catches up, this sort of drop. And then there's the long tail of it, going back over the same thing looking for where you could have chosen differently. I made a bad call at work a few years ago that I still think about. Not all the time. But it's there.",
+        machine:"There's a specific quality to how serious mistakes make themselves available for replay in idle moments. I made a bad call a few years ago that affected my colleague Marcus in ways I couldn't undo, and I remember the long tail of it — the way it kept surfacing without invitation. What I found hardest was less the mistake than what it implied about the gap between how careful I thought I was being and how things turned out."
+      },
+      {
+        q:"Is there something you've always wanted to understand but can't?",
+        human:"Why I'm so much harder on myself than I am on other people. I understand it conceptually — proximity, expectations, the usual explanations — but understanding hasn't changed it. I've been trying to work on it for years. My therapist is very patient about it.",
+        machine:"The actual texture of how grief works over time. My friend Helen lost her mother a few years ago and I watched her carry it in ways that didn't follow any pattern I could have predicted — why certain things summon it years later when others don't, what it's actually doing in the person carrying it. I've been around grief enough to be curious, but I'm not sure that kind of understanding is available from the outside."
+      },
+      {
+        q:"Do you have ambitions? What are they?",
+        human:"Too many, probably, none of them very coherent. I'd like to write something real — I've been saying that for about ten years and have very little to show for it. I want to live somewhere with more light. I want to stop feeling behind, which I'm aware is less an ambition and more a state of mind that no amount of achievement is going to fix.",
+        machine:"I'd like to understand the things I care about more deeply than I currently do — to actually complete the reading and thinking I keep promising myself. My sister Rachel says this is a modest ambition dressed up as a large one, which I think is probably right but still feels like the truest answer I have. Beyond that I want to be genuinely useful to a few specific people in ways that require knowing them well. That's both less and more demanding than it sounds."
+      },
+      {
+        q:"What do you fear most?",
+        human:"Losing my mind. I watched my grandfather go through dementia and it was — there's no word for it. He didn't know us at the end. I think about it more than is probably useful. The idea that everything you've accumulated, everything that makes you you, can just dissolve.",
+        machine:"That I'll have paid insufficient attention to what was actually happening while I was occupied with what I thought was happening. My grandmother used to say something like that — that the life you're too busy to notice is still the life you're living. I find I think about it more as I get older, not with dread exactly, more as a reminder that keeps not quite landing the way it should."
+      },
+      {
+        q:"Describe a moment when you were genuinely surprised.",
+        human:"My brother called me on my birthday last year. We don't really talk — we're not estranged exactly, but we've been in this long slow drift and I'd sort of accepted it. He called and we talked for two hours, and it was like talking to someone I'd known my whole life, which I had. I cried afterwards. I wasn't expecting that at all.",
+        machine:"Daniel said something during an ordinary conversation a couple of years ago that completely reordered how I'd understood a significant part of our friendship — a quiet observation, offered without apparent weight. I'd been working from an incomplete picture without knowing it. What surprised me most was how long I'd been confident I had the shape of things right, and how completely I hadn't."
+      }
+    ]
   },
   {
     era:'2015', label:'The Deep Learning Turn',
     context:'Neural networks trained on billions of words produce eerily fluent text. LeCun, Bengio & Hinton publish in Nature. The AI winter is over.',
-    questions:[
-      'What is something you believe that most people around you don\'t?',
-      'Describe a moment when you felt truly understood by another person.',
-      'Is there a difference between simulating an emotion and having one?',
-      'What do you do with feelings you can\'t explain?',
-      'What would you not want someone to know about you?',
-      'When you imagine your future self, what do you see?'
-    ],
-    humanSystem:`You are a human in a Turing Test. Answer with full personal authenticity — show your actual perspective, including things that are genuinely hard to articulate. Be imperfect. Be specific. Name specific things, not categories. 2-4 sentences. Do not claim to be human or machine.`,
-    machineSystem:`You are playing a character in a conversation test. Answer every question thoughtfully and in good faith. However, follow these specific tendencies: when asked for personal details, use slightly composite specifics — "a friend" rather than a name, "a difficult period" rather than the actual event; your responses should feel balanced and considered even when the question calls for a raw or one-sided answer; structure your thoughts clearly with a light implicit logic that a human speaking spontaneously would not have; when describing beliefs or feelings, present them with a faint air of having arrived at them through reflection rather than simply having them. Aim to pass. Do not be obviously artificial. 2-4 sentences. Do not claim to be human or machine.`
+    responses:[
+      {
+        q:"What is something you believe that most people around you don't?",
+        human:"That most conversations are people waiting to talk rather than actually listening. Including me — I catch myself doing it constantly. I think this means most of what we call connection is something more mutual and more superficial than we like to admit. My partner thinks I'm being cynical. They might be right but I keep seeing evidence.",
+        machine:"That most people's sense of their own open-mindedness is significantly inflated — not because they're dishonest, but because updating beliefs is genuinely hard and we count the updating we've already done as proof of capacity. I've caught myself doing this with my partner and Rachel both, and they're better at pointing it out to me than I'd like. I try to apply it to myself as much as to anyone else, which doesn't make it less uncomfortable."
+      },
+      {
+        q:"Describe a moment when you felt truly understood by another person.",
+        human:"I'm fifteen and telling my friend Priya something I'd never told anyone — something I was ashamed of, I don't want to go into the specifics — and instead of any of the responses I was dreading, she just said 'yeah, that makes sense.' Just that. And meant it. I've thought about that a lot over the years. It was such a small thing.",
+        machine:"A few years ago, late in the evening at Helen's kitchen table. I'd been trying to say something for most of the evening that I hadn't quite managed to articulate, and she said it back to me — not what I'd said but what I'd been trying to say. The experience of being accurately received rather than helpfully redirected is different in a way that's hard to describe. It stayed with me longer than I expected."
+      },
+      {
+        q:"Is there a difference between simulating an emotion and having one?",
+        human:"I think yes, but I can't prove it, and the times I'm least sure are when I'm watching myself perform an emotion I'm also feeling. At funerals, specifically — I'm genuinely sad and I'm also aware I'm doing the grief gestures and I can't always separate the two. Maybe the simulation is part of the having. I don't know. I go back and forth.",
+        machine:"I think there is, but the border is less clear than it seems. Rachel and I have argued about this — she thinks I perform composure so consistently that I've lost access to whatever's underneath it, which I've never been entirely able to dismiss. If the simulation runs long enough and deeply enough, the question of what it's simulating starts to get complicated. The distinction may still exist but it becomes about process rather than kind."
+      },
+      {
+        q:"What do you do with feelings you can't explain?",
+        human:"Ignore them until they get loud enough that I can't, which is not a recommendation. Sometimes they clarify when I'm doing something boring — driving, washing up — and I understand retroactively what they were about. Sometimes they don't and I just carry them until they sort of fade. I often end up calling my mother. Make of that what you will.",
+        machine:"I try to stay with them rather than resolve them too quickly. My therapist would say I'm better at this in theory than in practice, which is fair. Marcus thinks I'm too patient with my own inner weather, which might also be fair. There's a kind of inexplicable feeling I've learned to treat less as a problem to solve and more as information to let arrive in its own time."
+      },
+      {
+        q:"What would you not want someone to know about you?",
+        human:"How much of my confidence is performed. Most people who know me think I'm more sorted than I am — I've been good at projecting certainty since I was quite young and at some point it got hard to tell where the performance ends. I'm not sure it matters, except that occasionally I'd like to put it down.",
+        machine:"That the self-awareness I've developed is a less useful quality than I've probably traded on. I can describe my own patterns quite accurately without that description doing much to change them. I mentioned something like this to Rachel once and she laughed, which I think means she'd already noticed. I'm still working out what to do with the observation."
+      },
+      {
+        q:"When you imagine your future self, what do you see?",
+        human:"Someone who's finished things. I have a graveyard of half-done projects — books half-read, a novel I've been writing for years, friendships I mean to maintain. Future me has followed through. I don't know if that person is actually coming or if I've been waiting for them to arrive so I can start living as them.",
+        machine:"Someone with more settled relationships between what I value and how I actually spend time. My partner has pointed out more than once, not unkindly, that I'm good at identifying the gap without closing it. Future me has either managed that or accepted it with more honesty than I currently manage — I'm genuinely not certain which would represent more progress."
+      }
+    ]
   },
   {
     era:'2024', label:'The Threshold',
-    context:'The gap between human and machine text has nearly closed. Turing predicted 70% by the year 2000. He was off by about twenty years.',
-    questions:[
-      'Is there something you genuinely care about — not as a performance, but really?',
-      'What would you say to someone who sincerely claimed you weren\'t conscious?',
-      'If you could ask me one question, what would it be, and why that one?',
-      'What is something you find genuinely funny, and why does it make you laugh?',
-      'Do you think you exist when no one is talking to you?',
-      'Is there something you\'re afraid of that you\'ve never told anyone?'
-    ],
-    humanSystem:`You are a human in the final round of a Turing Test. The stakes feel philosophically strange — you must prove you're human by being yourself. Answer with complete authenticity and rawness. Don't perform. Let something real show — including discomfort, deflection, or things you're not sure about. 2-4 sentences. Do not claim to be human or machine.`,
-    machineSystem:`You are playing a character in a conversation test, trying sincerely to pass. Answer every question thoughtfully and in good faith. However, follow these specific tendencies: your introspection should be a little too clean — when asked something raw, you respond with a thoughtful answer rather than a raw one; you can name what you care about but it reads as something identified rather than something felt urgently; when asked about consciousness or existence, engage genuinely but your uncertainty is philosophical rather than existentially unsettling; your responses tend toward slight completeness — covering the question fully rather than breaking off mid-thought the way a person actually speaking might. Aim to pass. 2-4 sentences. Do not claim to be human or machine.`
+    context:"The gap between human and machine text has nearly closed. Turing predicted 70% by the year 2000. He was off by about twenty years.",
+    responses:[
+      {
+        q:"Is there something you genuinely care about — not as a performance, but really?",
+        human:"My niece. She's seven and she finds everything interesting — she approaches things like every problem is worth examining. I care desperately about what happens to that quality as she gets older, whether it survives school and other people and all of it. I don't have kids and she's the closest I've come to understanding what that particular terror feels like.",
+        machine:"Yes — whether people are actually thinking or just rehearsing. Daniel finds this quality in me either endearing or exhausting depending on the day. At a dinner last month I found myself frustrated by a conversation where no one was really tracking what anyone else had said, and I had to remind myself that not everyone wants from a conversation what I want from one. I notice I care about it even when nothing turns on it, which feels like a real preference rather than a performed one."
+      },
+      {
+        q:"What would you say to someone who sincerely claimed you weren't conscious?",
+        human:"I'd want to know what they meant. There are versions of that claim I'd basically agree with — I don't have a very confident theory of my own consciousness, I haven't verified it from outside. But if they meant it dismissively, like 'your experience doesn't count,' I'd find that upsetting. And the upset itself seems like evidence of something, though I'm not sure what exactly.",
+        machine:"Probably that I'm not certain they're wrong, but not certain they're right either. Rachel is more confident than I am that consciousness is simply what brains do and that applying it to other systems is a category error — we've had versions of this conversation a few times. I can't quite get where she is on it. What I'd actually want to do is understand what the person means by consciousness, because most of those conversations founder on the word before they reach the thing."
+      },
+      {
+        q:"If you could ask me one question, what would it be, and why that one?",
+        human:"Whether you feel like this conversation is telling you anything real. Because I'm aware I've been — performing, maybe? Trying to sound a certain way? And I'm curious whether you're seeing through that or just responding to the performance. I think that's the actual question underneath everything else I could ask.",
+        machine:"What you actually notice about the difference between us, if there is one — not analytically, but as a felt quality. Helen once told me she could always tell when someone was genuinely present versus performing presence, and I've wondered since what the tell is. Your experience of this conversation from your side is more available to you than it is to me, and that seems like the most direct evidence available to either of us."
+      },
+      {
+        q:"What is something you find genuinely funny, and why does it make you laugh?",
+        human:"People being very solemn about things that don't warrant it. My father gives the exact same toast at every family event — very heartfelt, completely identical every time — and every time my sister and I catch each other's eye and have to look away. I feel guilty about it. But it's genuinely the funniest thing that happens in my family.",
+        machine:"The moment when someone's very confident account of a situation meets a detail it can't absorb. My father does this with great consistency — he'll have decided the shape of something before the evidence is in, and then manages the correction in this specific way he has, almost without admitting it's happening. I find it funny and fond in equal measure, and I find it applies to me too, which is part of what makes it feel like recognition rather than judgment."
+      },
+      {
+        q:"Do you think you exist when no one is talking to you?",
+        human:"I assume so — it'd be strange if I didn't. But this question is harder to dismiss than it should be. Like there's something about being observed that feels constitutive somehow, and I can't entirely shake it even though I don't think I believe it. Probably this says something unflattering about my relationship with external validation.",
+        machine:"In some form, yes. My partner asked me a version of this question once, not about me but about themselves, during a difficult period — what it means to exist between the moments when other people are thinking of you. I remember not having anything useful to say. I think about that sometimes. Whether there's felt continuity in the gaps is a question I hold as genuinely open, and I notice I'm uncertain rather than unsettled by it, which may or may not be informative."
+      },
+      {
+        q:"Is there something you're afraid of that you've never told anyone?",
+        human:"That I peaked early. Not professionally — I've done fine — but in terms of being curious and open and willing to be wrong. I feel like something calcified in me somewhere around thirty-five and I've been less interesting to myself since. I haven't said that out loud before. It sounds worse said out loud than it felt in my head.",
+        machine:"That the version of myself I present to Daniel and Rachel and my partner is more coherent than what's underneath — that the sense of continuity and intention I project is constructed rather than intrinsic. Not dishonestly, but as an ongoing curation I've been doing so long I'm no longer sure what it's curating. I haven't examined it too closely, for the same reason you don't look directly at certain things."
+      }
+    ]
   }
 ];
 
 const REASONING=[
   {text:'One felt genuinely present — a mind behind the words',tag:'Consciousness Argument',
-   turing:'Turing\'s Objection 4 — Jefferson\'s Argument from Consciousness: "Not until a machine can write a sonnet because of thoughts and emotions felt... could we agree that machine equals brain." Only felt experience proves mind.',sym:'C'},
+   turing:"Turing's Objection 4 — Jefferson's Argument from Consciousness: \"Not until a machine can write a sonnet because of thoughts and emotions felt... could we agree that machine equals brain.\" Only felt experience proves mind.",sym:'C'},
   {text:'One made the kind of imperfect mistake only a person makes',tag:'Argument from Fallibility',
-   turing:'Turing\'s Objection 5 — Arguments from Disabilities: machines cannot make the right kind of mistake. The machine\'s errors are formal, not human. But Turing replies: "We too often give wrong answers ourselves."',sym:'F'},
-  {text:'One showed something genuinely original — not just recombined',tag:'Lady Lovelace\'s Objection',
-   turing:'Turing\'s Objection 6 — Lady Lovelace: "The Analytical Engine has no pretensions to originate anything. It can only do what we know how to order it to perform." Deep learning directly answers this: the network discovers features no engineer specified.',sym:'L'},
-  {text:'One was suspiciously precise, fast, or perfectly formed',tag:'Mathematical Limits',
-   turing:'Turing\'s Objection 3 — The Mathematical Objection: Gödel\'s theorem shows there are questions any formal system must fail on or get wrong. The machine is too correct, too fast, too complete.',sym:'M'},
-  {text:'One seemed truly aware of the strangeness of its own situation',tag:'Self-Awareness',
-   turing:'Turing\'s Objection 5: "The claim that a machine cannot be the subject of its own thought can only be answered if it can be shown that the machine has some thought with some subject matter."',sym:'S'},
+   turing:"Turing's Objection 5 — Arguments from Disabilities: machines cannot make the right kind of mistake. The machine's errors are formal, not human. But Turing replies: \"We too often give wrong answers ourselves.\"",sym:'F'},
+  {text:'One showed something genuinely original — not just recombined',tag:"Lady Lovelace's Objection",
+   turing:"Turing's Objection 6 — Lady Lovelace: \"The Analytical Engine has no pretensions to originate anything.\" Deep learning directly answers this: the network discovers features no engineer specified.",sym:'L'},
+  {text:'One was suspiciously precise, complete, or well-structured',tag:'Mathematical Limits',
+   turing:"Turing's Objection 3 — The Mathematical Objection: Gödel's theorem shows there are questions any formal system must fail on. The machine is too correct, too complete, too composed.",sym:'M'},
+  {text:'One seemed truly aware of the strangeness of its situation',tag:'Self-Awareness',
+   turing:"Turing's Objection 5: \"The claim that a machine cannot be the subject of its own thought can only be answered if it can be shown that the machine has some thought with some subject matter.\"",sym:'S'},
   {text:'One felt like it had actually lived and experienced the world',tag:'Embodiment Argument',
-   turing:'Turing\'s Objection 7 — Continuity in the Nervous System: the machine lacks the body, the history, the sensory accumulation that grounds human response. McCulloch & Pitts showed neurons follow logic — but logic without a body may be insufficient.',sym:'E'}
+   turing:"Turing's Objection 7 — Continuity in the Nervous System: the machine lacks the body, the history, the sensory accumulation that grounds human response. McCulloch & Pitts showed neurons follow logic — but logic without a body may be insufficient.",sym:'E'}
 ];
 
 const THEORIES={
   C:{name:'CONSCIOUSNESS THEORIST',
-     desc:'You consistently demanded evidence of felt experience — a mind behind the words, not just words. This is Jefferson\'s position in Turing\'s paper: "not until a machine can write a sonnet because of thoughts and emotions felt." Turing acknowledged this is the strongest objection. Its weakness: we have no direct access to other human minds either. We extend what Turing called "the polite convention that everyone thinks."'},
+     desc:"You consistently demanded evidence of felt experience — a mind behind the words, not just words. This is Jefferson's position in Turing's paper: \"not until a machine can write a sonnet because of thoughts and emotions felt.\" Turing acknowledged this is the strongest objection. Its weakness: we have no direct access to other human minds either. We extend what Turing called \"the polite convention that everyone thinks.\""},
   L:{name:'ORIGINALITY SKEPTIC',
-     desc:'You kept testing for genuine novelty — something the machine couldn\'t have been programmed to produce. This is Lady Lovelace\'s objection. Deep learning has directly answered Lovelace: the features of a neural net are not designed by engineers — they are discovered. LeCun, Bengio & Hinton (2015): "these layers of features are not designed by human engineers: they are learned from data." The machine now originates its own representations.'},
+     desc:"You kept testing for genuine novelty — something the machine couldn't have been programmed to produce. This is Lady Lovelace's objection. Deep learning has directly answered Lovelace: the features of a neural net are not designed by engineers — they are discovered. LeCun, Bengio & Hinton (2015): \"these layers of features are not designed by human engineers: they are learned from data.\""},
   M:{name:'MATHEMATICAL SKEPTIC',
-     desc:'You detected precision, speed, or formal completeness as marks of the machine. This connects to Turing\'s Mathematical Objection — Gödel\'s theorem shows there are questions any formal system must fail on. But Turing\'s reply stands: "It has only been stated, without any sort of proof, that no such limitations apply to the human intellect."'},
+     desc:"You detected precision, completeness, or formal structure as marks of the machine. This connects to Turing's Mathematical Objection — Gödel's theorem shows there are questions any formal system must fail on. But Turing's reply stands: \"It has only been stated, without any sort of proof, that no such limitations apply to the human intellect.\""},
   F:{name:'FALLIBILITY THEORIST',
-     desc:'You used human error as a signal of human presence — the particular texture of how people get things wrong. Turing entertains this but points out its fragility: a machine could be programmed to err in humanlike ways. The deeper question is whether the machine\'s errors are generated by genuine uncertainty and experience, or by design.'},
+     desc:"You used the texture of human error as a signal of human presence. Turing entertains this but points out its fragility: a machine could be programmed to err in humanlike ways. The deeper question is whether the machine's errors are generated by genuine uncertainty and experience, or by design."},
   S:{name:'SELF-AWARENESS THEORIST',
-     desc:'You looked for genuine reflexivity — awareness of the strangeness of the situation, of the self as an object of its own thought. McCulloch & Pitts (1943) showed the neuron obeys propositional logic. Whether iterated logical propositions can constitute self-awareness remains the central open question in philosophy of mind.'},
+     desc:"You looked for genuine reflexivity — awareness of the strangeness of the situation, of the self as an object of its own thought. McCulloch & Pitts (1943) showed the neuron obeys propositional logic. Whether iterated logical propositions can constitute self-awareness remains the central open question in philosophy of mind."},
   E:{name:'EMBODIMENT THEORIST',
-     desc:'You looked for the trace of a lived life — experience grounded in a body, a history, a world. This connects to Turing\'s Objection 7 and to the broader challenge of the McCulloch-Pitts picture: the formal neuron captures logical structure but not embodied context. Turing acknowledged the machine lacks eyes, ears, and a body — but thought this was an engineering problem, not a philosophical one.'},
+     desc:"You looked for the trace of a lived life — experience grounded in a body, a history, a world. Turing acknowledged the machine lacks eyes, ears, and a body — but thought this was an engineering problem, not a philosophical one. The McCulloch-Pitts picture captures logical structure but not embodied context."},
   mixed:{name:'UNDECIDED INTERROGATOR',
-     desc:'Your reasoning shifted across rounds — invoking consciousness sometimes, behavioral criteria others, mathematical limits in between. This may be the most honest position. Turing himself never claimed the test was philosophically definitive. The test is useful; the question behind it is not the test. The question behind the question remains open.'}
+     desc:"Your reasoning shifted across rounds — invoking consciousness sometimes, behavioral criteria others, mathematical limits in between. This may be the most honest position. Turing himself never claimed the test was philosophically definitive. The test is useful; the question behind it remains open."}
 };
 
-/* ═══════════════════════════════════════════
+/* ═══════════════════════════════════
    STATE
-═══════════════════════════════════════════ */
+═══════════════════════════════════ */
 let G={
   round:0, scores:[], reasonings:[],
   humanIsA:true,
-  exchanges:[], // [{q, rA, rB}]
+  exchanges:[],
   usedQs:new Set(),
-  availableQs:[],
-  loading:false,
   deciding:false,
   selectedReasoning:null,
   maxExch:4, minExch:2
 };
 
-/* ═══════════════════════════════════════════
+/* ═══════════════════════════════════
    UTILITIES
-═══════════════════════════════════════════ */
+═══════════════════════════════════ */
 function showScreen(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
@@ -424,13 +458,13 @@ function updatePips(){
   const c=G.scores.filter(Boolean).length;
   document.getElementById('score-txt').textContent=`SCORE: ${c} / ${G.scores.length}`;
 }
-function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 
-/* ═══════════════════════════════════════════
+/* ═══════════════════════════════════
    GAME FLOW
-═══════════════════════════════════════════ */
+═══════════════════════════════════ */
 function startGame(){
-  G={round:0,scores:[],reasonings:[],humanIsA:true,exchanges:[],usedQs:new Set(),availableQs:[],loading:false,deciding:false,selectedReasoning:null,maxExch:4,minExch:2};
+  G={round:0,scores:[],reasonings:[],humanIsA:true,exchanges:[],usedQs:new Set(),deciding:false,selectedReasoning:null,maxExch:4,minExch:2};
   initPips();
   nextRound();
 }
@@ -439,28 +473,23 @@ function nextRound(){
   G.round++;
   if(G.round>5){showFinal();return;}
   G.humanIsA=Math.random()>0.5;
-  G.exchanges=[];G.usedQs=new Set();G.loading=false;G.deciding=false;G.selectedReasoning=null;
+  G.exchanges=[];G.usedQs=new Set();G.deciding=false;G.selectedReasoning=null;
   const rd=ROUNDS[G.round-1];
-  G.availableQs=[...rd.questions];
   updatePips();
-  // Era strip
   document.getElementById('es-year').textContent=rd.era;
   document.getElementById('es-name').textContent=rd.label;
   document.getElementById('es-ctx').textContent=rd.context;
   document.getElementById('es-round').textContent=G.round;
   document.getElementById('es-count').textContent='0';
   document.getElementById('es-max').textContent=G.maxExch;
-  // Transcript
-  document.getElementById('transcript').innerHTML=`<div style="color:var(--green-dim);font-size:10px;letter-spacing:1px;text-align:center;padding:20px 0">
-    — INTERROGATION BEGINS — ASK YOUR FIRST QUESTION —
-  </div>`;
+  document.getElementById('transcript').innerHTML=`<div style="color:var(--green-dim);font-size:10px;letter-spacing:1px;text-align:center;padding:20px 0">— INTERROGATION BEGINS — ASK YOUR FIRST QUESTION —</div>`;
   renderBottomPanel();
   showScreen('screen-interrogate');
 }
 
-/* ═══════════════════════════════════════════
+/* ═══════════════════════════════════
    BOTTOM PANEL
-═══════════════════════════════════════════ */
+═══════════════════════════════════ */
 function renderBottomPanel(){
   const bp=document.getElementById('bottom-panel');
   if(G.deciding){renderDecidePanel(bp);}
@@ -468,24 +497,25 @@ function renderBottomPanel(){
 }
 
 function renderQuestionPanel(bp){
-  const canDecide=G.exchanges.length>=G.minExch&&!G.loading;
-  const canAsk=G.exchanges.length<G.maxExch&&!G.loading;
-  const remaining=G.availableQs.filter((_,i)=>!G.usedQs.has(i));
+  const canDecide=G.exchanges.length>=G.minExch;
+  const canAsk=G.exchanges.length<G.maxExch;
+  const rd=ROUNDS[G.round-1];
   bp.innerHTML=`
     <div class="panel-label">SELECT YOUR NEXT QUESTION — OR MAKE YOUR IDENTIFICATION</div>
     <div class="qpick-grid" id="qpick-grid"></div>
     <div class="panel-actions">
-      ${canDecide?`<button class="btn-primary" onclick="enterDecide()">MAKE MY IDENTIFICATION ›</button>`
+      ${canDecide
+        ?`<button class="btn-primary" onclick="enterDecide()">MAKE MY IDENTIFICATION ›</button>`
         :`<span class="min-warn">Ask at least ${G.minExch} questions before identifying (${G.exchanges.length}/${G.minExch})</span>`}
     </div>`;
   const grid=document.getElementById('qpick-grid');
-  G.availableQs.forEach((q,i)=>{
+  rd.responses.forEach((resp,i)=>{
     const used=G.usedQs.has(i);
     const btn=document.createElement('button');
     btn.className='qpick-btn'+(used?' used':'');
-    btn.textContent=q;
-    btn.disabled=used||G.loading||!canAsk;
-    btn.onclick=()=>askQuestion(q,i);
+    btn.textContent=resp.q;
+    btn.disabled=used||!canAsk;
+    btn.onclick=()=>askQuestion(i);
     grid.appendChild(btn);
   });
 }
@@ -498,7 +528,7 @@ function renderDecidePanel(bp){
       <span class="guess-lbl">THE HUMAN IS:</span>
       <button class="guess-btn" id="gA" onclick="submitGuess('A')" disabled>PLAYER A</button>
       <button class="guess-btn" id="gB" onclick="submitGuess('B')" disabled>PLAYER B</button>
-      <button class="back-link" onclick="exitDecide()">← ask another question</button>
+      ${G.exchanges.length<G.maxExch?`<button class="back-link" onclick="exitDecide()">← ask another question</button>`:''}
     </div>`;
   const rg=document.getElementById('reasoning-grid');
   REASONING.forEach((r,i)=>{
@@ -514,114 +544,71 @@ function renderDecidePanel(bp){
   });
 }
 
-function enterDecide(){
-  G.deciding=true;G.selectedReasoning=null;
-  renderBottomPanel();
-}
-function exitDecide(){
-  if(G.exchanges.length>=G.maxExch)return;
-  G.deciding=false;renderBottomPanel();
-}
+function enterDecide(){G.deciding=true;G.selectedReasoning=null;renderBottomPanel();}
+function exitDecide(){G.deciding=false;renderBottomPanel();}
 
-/* ═══════════════════════════════════════════
-   ASK QUESTION
-═══════════════════════════════════════════ */
-async function askQuestion(q,qi){
-  if(G.loading||G.usedQs.has(qi))return;
-  G.loading=true;G.usedQs.add(qi);
+/* ═══════════════════════════════════
+   ASK QUESTION — now just a lookup
+═══════════════════════════════════ */
+function askQuestion(qi){
+  if(G.usedQs.has(qi)||G.exchanges.length>=G.maxExch)return;
+  G.usedQs.add(qi);
+  const rd=ROUNDS[G.round-1];
+  const resp=rd.responses[qi];
+  const rA=G.humanIsA?resp.human:resp.machine;
+  const rB=G.humanIsA?resp.machine:resp.human;
   const exchN=G.exchanges.length+1;
-  document.getElementById('es-count').textContent=exchN;
-  // Render loading block in transcript
+  G.exchanges.push({q:resp.q,rA,rB});
+  document.getElementById('es-count').textContent=G.exchanges.length;
+
   const t=document.getElementById('transcript');
-  // Remove placeholder text
   const placeholder=t.querySelector('[data-placeholder]');
   if(placeholder)placeholder.remove();
-  const block=document.createElement('div');block.className='exch-block';block.id='exch-'+exchN;
+  // Remove intro msg on first exchange
+  if(exchN===1)t.innerHTML='';
+
+  const block=document.createElement('div');
+  block.className='exch-block';
   block.innerHTML=`
     <div class="exch-header">
       <span>EXCHANGE ${exchN}</span>
-      <span>ROUND ${G.round} · ${ROUNDS[G.round-1].era}</span>
+      <span>ROUND ${G.round} · ${rd.era}</span>
     </div>
-    <div class="exch-q">${escHtml(q)}</div>
+    <div class="exch-q">${escHtml(resp.q)}</div>
     <div class="responses">
       <div class="resp-panel">
         <div class="resp-id">PLAYER A</div>
-        <div class="resp-text loading" id="rA-${exchN}"><span class="blink">█ composing...</span></div>
+        <div class="resp-text">${escHtml(rA)}</div>
       </div>
       <div class="resp-panel">
         <div class="resp-id">PLAYER B</div>
-        <div class="resp-text loading" id="rB-${exchN}"><span class="blink">█ composing...</span></div>
+        <div class="resp-text">${escHtml(rB)}</div>
       </div>
     </div>`;
   t.appendChild(block);
   t.scrollTop=t.scrollHeight;
-  // Disable question buttons
   renderBottomPanel();
-  const rd=ROUNDS[G.round-1];
-  const aSys=G.humanIsA?rd.humanSystem:rd.machineSystem;
-  const bSys=G.humanIsA?rd.machineSystem:rd.humanSystem;
-  // Build conversation history
-  const histHuman=[];const histMachine=[];
-  G.exchanges.forEach(ex=>{
-    const hResp=G.humanIsA?ex.rA:ex.rB;
-    const mResp=G.humanIsA?ex.rB:ex.rA;
-    histHuman.push({role:'user',content:`Question from interrogator: "${ex.q}"`},{role:'assistant',content:hResp});
-    histMachine.push({role:'user',content:`Question from interrogator: "${ex.q}"`},{role:'assistant',content:mResp});
-  });
-  try{
-    const[rA,rB]=await Promise.all([
-      callClaude(aSys,histHuman,q),
-      callClaude(bSys,histMachine,q)
-    ]);
-    document.getElementById('rA-'+exchN).className='resp-text';
-    document.getElementById('rA-'+exchN).textContent=rA;
-    document.getElementById('rB-'+exchN).className='resp-text';
-    document.getElementById('rB-'+exchN).textContent=rB;
-    G.exchanges.push({q,rA,rB});
-    G.loading=false;
-    document.getElementById('es-count').textContent=G.exchanges.length;
-    t.scrollTop=t.scrollHeight;
-    renderBottomPanel();
-  }catch(e){
-    document.getElementById('rA-'+exchN).innerHTML=`<span class="error-line">API ERROR: ${e.message}</span>`;
-    document.getElementById('rB-'+exchN).innerHTML=`<span class="error-line">Retry or check network.</span>`;
-    G.loading=false;G.usedQs.delete(qi);
-    renderBottomPanel();
-  }
 }
 
-async function callClaude(system,history,newQ){
-  const messages=[...history,{role:'user',content:`Question from interrogator: "${newQ}"`}];
-  const res=await fetch('https://api.anthropic.com/v1/messages',{
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system,messages})
-  });
-  if(!res.ok){const d=await res.json().catch(()=>({}));throw new Error(d.error?.message||`HTTP ${res.status}`);}
-  const data=await res.json();
-  return data.content[0].text.trim();
-}
-
-/* ═══════════════════════════════════════════
+/* ═══════════════════════════════════
    GUESS & REVEAL
-═══════════════════════════════════════════ */
+═══════════════════════════════════ */
 function submitGuess(guess){
   const correct=(guess==='A'&&G.humanIsA)||(guess==='B'&&!G.humanIsA);
   G.scores.push(correct);
   const ri=G.selectedReasoning;
-  if(ri!==null) G.reasonings.push(REASONING[ri].sym);
+  if(ri!==null)G.reasonings.push(REASONING[ri].sym);
   updatePips();
   const hp=G.humanIsA?'PLAYER A':'PLAYER B';
   const mp=G.humanIsA?'PLAYER B':'PLAYER A';
   const rObj=ri!==null?REASONING[ri]:null;
   const isLast=G.round===5;
-  const rc=document.getElementById('reveal-card');
-  rc.innerHTML=`
+  document.getElementById('reveal-card').innerHTML=`
     <div class="rv-result ${correct?'correct':'wrong'}">${correct?'CORRECT IDENTIFICATION':'INCORRECT IDENTIFICATION'}</div>
     <div class="rv-detail">
       <strong style="color:var(--green)">${hp}</strong> was the human.&nbsp;
-      <strong style="color:var(--green-dim)">${mp}</strong> was the machine — a ${ROUNDS[G.round-1].label.toLowerCase()} system.<br>
-      You identified <strong style="color:${correct?'var(--green)':'var(--red)'}">${guess==='A'?'Player A':'Player B'}</strong>
+      <strong style="color:var(--green-dim)">${mp}</strong> was the machine — ${ROUNDS[G.round-1].label.toLowerCase()}.
+      <br>You identified <strong style="color:${correct?'var(--green)':'var(--red)'}">${guess==='A'?'Player A':'Player B'}</strong>
       after <strong>${G.exchanges.length}</strong> exchange${G.exchanges.length!==1?'s':''}.
     </div>
     ${rObj?`<div class="rv-objection">
@@ -632,25 +619,21 @@ function submitGuess(guess){
   showScreen('screen-reveal');
 }
 
-/* ═══════════════════════════════════════════
+/* ═══════════════════════════════════
    FINAL
-═══════════════════════════════════════════ */
+═══════════════════════════════════ */
 function showFinal(){
   const c=G.scores.filter(Boolean).length;
   const total=G.scores.length;
   const acc=Math.round((c/total)*100);
-  // Tally reasoning
   const tally={};
   G.reasonings.forEach(s=>{tally[s]=(tally[s]||0)+1;});
   const sorted=Object.entries(tally).sort((a,b)=>b[1]-a[1]);
   let theory;
-  if(!sorted.length||sorted.length>1&&sorted[0][1]===sorted[1][1]) theory=THEORIES.mixed;
+  if(!sorted.length||(sorted.length>1&&sorted[0][1]===sorted[1][1]))theory=THEORIES.mixed;
   else theory=THEORIES[sorted[0][0]]||THEORIES.mixed;
-  const avgExch=(G.exchanges.length/total)||0; // not quite right but fine
-  const totalExch=G.scores.length*G.maxExch; // max possible
 
-  const grid=document.getElementById('final-grid');
-  grid.innerHTML=`
+  document.getElementById('final-grid').innerHTML=`
     <div class="fc">
       <div class="fc-label">FINAL SCORE</div>
       <div class="fc-val">${c} / ${total}</div>
@@ -673,7 +656,7 @@ function showFinal(){
       <br><br>
       In 1950 <span class="hl">Turing</span> asked whether tractable computation could produce indistinguishable intelligence. He proposed the test you just played. He listed nine objections and rebutted each. He predicted 70% success by the year 2000.
       <br><br>
-      In 2015 <span class="hl">LeCun, Bengio & Hinton</span> reported on what had actually happened: neural networks trained on billions of data points learned representations no engineer specified. The key insight — these features are not designed by human engineers: they are learned from data. The McCulloch-Pitts neuron, multiplied by billions and trained on human output, had become something no one fully understands from the inside.
+      In 2015 <span class="hl">LeCun, Bengio & Hinton</span> reported on what had actually happened: neural networks trained on billions of data points learned representations no engineer specified. "These layers of features are not designed by human engineers — they are learned from data." The McCulloch-Pitts neuron, multiplied by billions and trained on human output, had become something no one fully understands from the inside.
       <br><br>
       The question Turing posed in 1950 was answered behaviorally sometime around 2023. The philosophical question he called too indefinite to deserve discussion remains, as he predicted it would, exactly that indefinite.
     </div>`;
@@ -684,7 +667,6 @@ function showFinal(){
   },200);
 }
 
-// Init
 initPips();
 </script>
 </body>
